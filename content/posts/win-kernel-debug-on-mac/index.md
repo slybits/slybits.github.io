@@ -173,7 +173,7 @@ Also, with Apple support for Intel Macs coming to a final end in a few years, I 
 
 1.	A technological leap that sees ARM CPUs virtualizing (not emulating) Intel-based OS
 
-2.	Apple invoking a smart business move like maybe celebrating a 10 years anniversary of Independence by releasing a newer, more powerful, but ***limited*** units of Intel Macs, which are to be sold at a Premium price (like a ***Lamborghini Veneno*** or even like a ***Richard Mille RM 56-02 Sapphire*** watch), and to avoid potential sales conflict with their yearly new M-series unveiling, they can release these limited Intel-based units in late winter or early spring.  
+2.	Apple invoking a smart business move like maybe celebrating a 10 years anniversary of Independence by releasing a newer, more powerful, but ***limited*** units of Intel Macs, which are to be sold at a Premium price (like the ***Lamborghini Veneno*** or the ***Richard Mille RM 56-02 Sapphire*** watch), and to avoid potential sales conflict with their yearly new M-series unveiling, they can release these limited Intel-based units in late winter or early spring.  
 Can't believe I just dropped a business idea!
 
 Anyways that’s about it for now. I hope this post has been really helpful. Enjoy it while it lasts.  
