@@ -30,15 +30,14 @@ pluralizelisttitles = false   # removes the automatically appended "s" on sideba
         # Limit:        If the files should be listed, how many should be shown.
 	
     menu = [
-		{Name = "Home", URL = "https://slybits.github.io/"},		
-        #{Name = "About", URL = "/about/"},
-        {Name = "Posts", URL = "https://slybits.github.io/posts/", Pre = "Recent", HasChildren = true, Limit = 5}
+		{Name = "Home", URL = "/"},
+        {Name = "Posts", URL = "/posts/", Pre = "Recent", HasChildren = true, Limit = 5}
       ]
 	
 
     # Links to your socials.  Comment or delete any you don't need/use. 
     email_url = "mailto://slybits@outlook.com"
-    #linkedin_url = "https://linkedin.com/in/kareem-rufai"
+    linkedin_url = "https://linkedin.com/in/kareem-rufai"
     twitter_url = "https://twitter.com/slybits101"
     #github_url = "https://github.com/"
 
