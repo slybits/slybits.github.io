@@ -12,7 +12,7 @@ categories: blog
 
 The best things in life, they say, comes free. Such it is in this case too, well, except for the MacBook. Other than that though seriously, all you need to debug the Windows Kernel on a Macbook, is free. Let’s get into it.
 
-I have always been a lover of machines that are powerful and rugged, yet look compact, sleek and elegant, hence my love for MacBooks. I own a Mackbook Pro 2019 (64GB RAM, multi-core Intel Core i9) which I often use as a lab for personal projects involving Malware Research, Reverse Engineering, Shellcoding, Red Team lab and more. With its capabilities it can run more than 12 VMs concurrently without breaking a sweat.  
+I have always been a lover of machines that are powerful and rugged, yet look compact, sleek and elegant, hence my love for MacBooks. I own a Mackbook Pro 2019 (64GB RAM, multi-core Intel Core i9) which I often use as a lab for personal projects involving Malware Research, Reverse Engineering, Shellcoding, Red Team lab and more. With its capabilities, it can run quite a lot of VMs concurrently without breaking a sweat.  
 So when the need for Windows kernel research came up, it was only natural to want to keep it on this Macbook, as opposed to hoping to a different hardware entirely.
 
 I looked around the internet but found no solution or guide that speaks to my unique situation. As a result, I decided to take matters into my own hands, and eventually I found a way to debug the Windows OS on one VM (debugee) through another VM (debugger), with both VMs running on the same MacBook Pro host.  
@@ -173,7 +173,7 @@ Also, with Apple support for Intel Macs coming to a final end in a few years, I 
 
 1.	A technological leap that sees ARM CPUs virtualizing (not emulating) Intel-based OS
 
-2.	Apple invoking a smart business move like maybe celebrating a 10 years anniversary of Independence by releasing a newer but limited units of Intel Macs, which are to be sold at a Premium price (like a ***Lamborghini Veneno*** or even like a ***Richard Mille RM 56-02 Sapphire*** watch), and to avoid potential sales conflict with their yearly new M-series unveiling, they can release these limited Intel-based units in late winter or early spring.  
+2.	Apple invoking a smart business move like maybe celebrating a 10 years anniversary of Independence by releasing a newer, more powerful, but ***limited*** units of Intel Macs, which are to be sold at a Premium price (like a ***Lamborghini Veneno*** or even like a ***Richard Mille RM 56-02 Sapphire*** watch), and to avoid potential sales conflict with their yearly new M-series unveiling, they can release these limited Intel-based units in late winter or early spring.  
 Can't believe I just dropped a business idea!
 
 Anyways that’s about it for now. I hope this post has been really helpful. Enjoy it while it lasts.  
