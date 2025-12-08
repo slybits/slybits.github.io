@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.d451ff92e80abc2a828eb9bb262e4db374bd4e954642f9245c54eec84bf690f3.js"></script>
+
+
+
+
+
+
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=Fox.64.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+<!-- Open Graph image and Twitter Card metadata -->
+
+<title itemprop="name">SlyBits - Windows Kernel Debugging on a MacBook</title>
+<meta property="og:title" content=SlyBits&#32;-&#32;Windows&#32;Kernel&#32;Debugging&#32;on&#32;a&#32;MacBook />
+<meta name="twitter:title" content=SlyBits&#32;-&#32;Windows&#32;Kernel&#32;Debugging&#32;on&#32;a&#32;MacBook />
+<meta itemprop="name" content=SlyBits&#32;-&#32;Windows&#32;Kernel&#32;Debugging&#32;on&#32;a&#32;MacBook />
+<meta name="application-name" content=SlyBits&#32;-&#32;Windows&#32;Kernel&#32;Debugging&#32;on&#32;a&#32;MacBook />
+<meta property="og:site_name" content="My New Hugo Site" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="http://localhost:1313/posts/win-kernel-debug-on-mac/" />
+<link rel="canonical" href="http://localhost:1313/posts/win-kernel-debug-on-mac/" itemprop="url" />
+<meta name="url" content="http://localhost:1313/posts/win-kernel-debug-on-mac/" />
+<meta name="twitter:url" content="http://localhost:1313/posts/win-kernel-debug-on-mac/" />
+<meta property="og:url" content="http://localhost:1313/posts/win-kernel-debug-on-mac/" />
+
+
+<meta property="og:updated_time" content="0001-01-01T00:00:00Z" />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='http://localhost:1313/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+
+  
+    <meta name="twitter:site" content="@slybits101" />
+    <meta name="twitter:creator" content="@slybits101" />
+
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="My New Hugo Site" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.152.2">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.607435cac0c3b4b44373c5634a7dd4f3b5b8f756061890d922e60e385c6d551f.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5A5A5A;
+        --link-color: #268BD2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #000;
+        --code-background-color: #E5E5E5;
+        --code-block-color: #FFF;
+        --code-block-background-color: #272822;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #EEE;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9D9D9D;
+        --link-color: #268BD2;
+        --date-color: #9A9A9A;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #FFF;
+        --code-background-color: #515151;
+        --code-block-color: #FFF;
+        --code-block-background-color: #272822;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="http://localhost:1313/">
+                <img src="/images/slybits.png" alt="brand image">
+            </a>
+        
+        
+            <a href="http://localhost:1313/">
+                <h1>SlyBits</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    Low-level Tinkering
+    </p>
+</div>
+
+        <nav>
+    <ul class="sidebar-nav">
+		
+			
+				
+					<li><a href="/">Home</a></li>
+				
+			
+		
+			
+		
+
+	
+        
+        
+        
+        
+            
+
+            
+                
+                
+            
+            
+                
+                
+                        
+                
+            
+                
+                
+            
+        
+        
+            
+
+            
+                
+                
+                    <li class="heading">
+                        <a href="/posts/">Posts</a>
+                    </li>
+                    
+                        <li class="sub-heading">
+                            Recent
+                        </li>
+                        
+                            <li class="bullet">
+                                <a href="http://localhost:1313/posts/win-kernel-debug-on-mac/">Windows Kernel Debugging on a MacBook</a>
+                            </li>
+                        
+                    
+                
+            
+            
+                
+                
+                        
+                
+            
+                
+                
+            
+        
+
+    </ul>
+</nav>
+
+        
+
+
+    <a target="_blank" class="social" title="LinkedIn" href="https://linkedin.com/in/kareem-rufai">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 448 512">
+            <path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5c0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7c-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5c67.2 0 79.7 44.3 79.7 101.9V416z"/>
+        </svg>
+    </a>
+
+
+    <a target="_blank" class="social" title="Twitter" href="https://twitter.com/slybits101">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M5.032 14.286c6.037 0 9.34-4.837 9.34-9.032c0-.137 0-.274-.01-.41A6.56 6.56 0 0 0 16 3.2c-.6.256-1.235.425-1.885.5a3.207 3.207 0 0 0 1.443-1.757c-.645.37-1.35.63-2.085.77a3.322 3.322 0 0 0-1.862-.958a3.384 3.384 0 0 0-2.082.334a3.223 3.223 0 0 0-1.442 1.49a3.08 3.08 0 0 0-.208 2.03a9.57 9.57 0 0 1-3.747-.963a9.269 9.269 0 0 1-3.018-2.354a3.086 3.086 0 0 0-.36 2.314c.189.787.68 1.475 1.376 1.924a3.344 3.344 0 0 1-1.49-.398v.04c0 .734.263 1.444.743 2.01a3.3 3.3 0 0 0 1.89 1.102c-.483.128-.99.146-1.482.055a3.19 3.19 0 0 0 1.168 1.577a3.36 3.36 0 0 0 1.9.627A6.732 6.732 0 0 1 0 12.86a9.527 9.527 0 0 0 5.032 1.423"/>
+        </svg>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="Email" href="mailto://slybits@outlook.com">
+       <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 485.211 485.211">
+            <path fill="currentColor" d="M301.393,241.631L464.866,424.56H20.332l163.474-182.928l58.801,51.443L301.393,241.631z M462.174,60.651H23.027 l219.579,192.142L462.174,60.651z M324.225,221.67l160.986,180.151V80.792L324.225,221.67z M0,80.792v321.029L160.972,221.64 L0,80.792z"/>
+       </svg>
+    </a>
+
+
+
+
+        <p class="footnote">
+    <br>
+    &copy; 2025 SlyBits. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/posts/win-kernel-debug-on-mac/">Windows Kernel Debugging on a MacBook</a>
+  </h1>
+
+  <div class="headline">
+    <div>
+      
+      
+      <span> - </span>
+      <span class="reading-time">
+        
+          
+        
+
+        <span>6 mins read</span>
+      </span>
+    </div>
+
+    
+  </div>
+
+  
+  
+
+  
+</div>
+
+  <p><strong>Requirements</strong></p>
+<ol>
+<li>MacBook (Intel-based)</li>
+<li>Virtualbox</li>
+<li>Windows 11 ISO (Fresh installation)</li>
+</ol>
+<h2 id="introduction">Introduction</h2>
+<p>The best things in life, they say, come free. Such it is in this case too, well, except for the MacBook. Other than that though seriously, all you need to debug the Windows Kernel on a Macbook, is free. Let’s get into it.</p>
+<p>I have always been a lover of machines that are powerful and rugged, yet look compact, sleek and elegant, hence my love for MacBooks. I own a Mackbook Pro 2019 (64GB RAM, multi-core Intel Core i9) which I often use as a lab for personal projects involving Malware Research, Reverse Engineering, Shellcoding, Red Team lab and more. With its capabilities it can run more than 12 VMs concurrently without breaking a sweat.<br>
+So when the need for Windows kernel research came up, it was only natural to want to keep it on this Macbook, as opposed to hoping to a different hardware entirely.</p>
+<p>I looked around the internet but found no solution or guide that speaks to my unique situation. As a result, I decided to take matters into my own hands, and eventually I found a way to debug the Windows OS on one VM (debugee) through another VM (debugger), with both VMs running on the same MacBook Pro host.<br>
+Virtualizing (not emulating) Intel-based VMs on newer Macs as of this moment of writing is impractical, so what this means especially for the avid reader is that this article is centered around Intel based Macbook (Although you can try it on ARM Macs too). Additionally, while this article is based on Windows 11, please note that you can implement the steps for Windows 10 as well.</p>
+<p>  </p>
+<h2 id="phase-1-configure-virtualbox-and-install-windows-11-os">Phase 1: Configure VirtualBox and Install Windows 11 OS</h2>
+<p><strong>Step 1:</strong> Download and Install Virtualbox and its guest additions. Then go to Network Manager (<strong>File -&gt; Tools -&gt; Network Manager</strong>) and create a Host-Only network subnet.</p>
+<p><img src="images/oracle-netman.png" alt="Host-Only Network"></p>
+<p> </p>
+<p><strong>Step 2:</strong> Download Windows 11 ISO file from Microsoft. Then create and configure a Windows 11 VM ensuring to select the downloaded Win 11 ISO file in the ISO Image section.</p>
+<p><img src="images/create-vm.png" alt="Create VM"></p>
+<p>In addition, configure the VM with 2 network adapters:</p>
+<p><em><strong>Adapter 1 -&gt; NAT</strong></em></p>
+<p><em><strong>Adapter 2 -&gt; Host-only Network</strong></em>, and ensure the Name matches the Host network created in the previous step</p>
+<p><img src="images/hostnet.png" alt="Select Adapter"></p>
+<p> </p>
+<p><strong>Step 3:</strong> Power on the machine and follow the instructions to install the Windows OS.</p>
+<p><img src="images/win11-install.png" alt="Win11 Installing"></p>
+<p>After installation is done, install the Guest Additions to the VM (<strong>Devices -&gt; Insert Guest Additions CD Image…</strong>), power it off and then create a Snapshot of the VM.</p>
+<p>  </p>
+<p>  </p>
+<h2 id="phase-2-clone-the-vm-and-make-necessary-configurations">Phase 2: Clone the VM and Make Necessary Configurations</h2>
+<p><strong>Step 1:</strong> Make a Clone of the Windows 11 VM (<em><strong>Right-click on the VM</strong></em> <strong>-&gt; Select Clone</strong>)</p>
+<ul>
+<li>Give it a distinctive name for easy identification</li>
+<li>Ensure the Clone Type is Full Clone</li>
+<li>Select Generate new MAC addresses for all network adapters for the MAC Address Policy
+ </li>
+</ul>
+<p><img src="images/clone-vm.png" alt="Clone VM"></p>
+<p> </p>
+<p>Once the cloning is done, deactivate the NAT adapter on the clone (Debugee).
+In addition, ensure you uncheck the Enable Secure Boot box to turn off Secure Boot
+ </p>
+<p><img src="images/secboot-off.png" alt="Secure Boot Off"></p>
+<p> </p>
+<p><strong>Step 2:</strong> Power on both VMs (Debugger and Debugee) and start command prompt as Admin.</p>
+<p>On the Debugger VM’s CMD shell:</p>
+<ul>
+<li>run <code>sysdm.cpl</code> and on the System Properties windows, click on <strong>Advanced -&gt; Environment Variables -&gt; New (System variables)</strong></li>
+</ul>
+<p>In the resultant window:</p>
+<ul>
+<li>Set Variable name to <code>_NT_SYMBOL_PATH</code></li>
+<li>Set Variable value to <code>srv*c:\symbols*http://msdl.microsoft.com/download/symbols</code></li>
+<li>Hit OK all through to accept the input</li>
+</ul>
+<p><img src="images/envar.png" alt="Symbols Env. Variable"></p>
+<p><em><strong>Note:</strong></em> Since C:\symbols was referenced in the environment variable, ensure you create <strong>symbols</strong> folder in the C:\ drive</p>
+<p><strong>Step 3:</strong> Install Windbg Preview to the VM from the Microsoft Store (Google how to, if you need assistance on this)</p>
+<p><strong>Step 4:</strong> Still on the Debugger VM, execute <code>ipconfig</code> in the CMD window to obtain the IP address of the machine.</p>
+<p> </p>
+<h3 id="now-on-the-debugee-vm">Now on the Debugee VM…</h3>
+<p><strong>Step 5:</strong> In the Admin CMD window, run <code>bcdedit /dbgsettings NET HOSTIP:&lt;IP from Step 4 above&gt; PORT:50000</code></p>
+<p>In my case it is <code>bcdedit dbgsettings NET HOSTIP:192.168.56.13 PORT:50000</code></p>
+<p>Then run <code>bcdedit /debug on</code></p>
+<p><strong>Step 6:</strong> Launch Device Manager, navigate to Network Adapters and double click on the VM’s adapter that is connected to the Host-Only network. Under the General tab, look for the value associated with the Location data. The numeric component of this value is what we need.<br>
+In my case it is PCI bus 0, device 8, function 0. As a result the numeric component needed is <strong>0 8 0</strong></p>
+<p>Then execute the following in the CMD shell: <code>bcdedit /set &quot;{dbgsettings}&quot; busparams &lt;numeric location value&gt;</code>.
+In my case, it is <code>bcdedit /set &quot;{dbgsettings}&quot; busparams 0.8.0</code></p>
+<p>Finally run <code>bcdedit /dbgsettings</code> to ensure your configurations are correctly set</p>
+<p><img src="images/bcdedit.png" alt="BCDEdit"></p>
+<p>With everything the way it should be, copy the long alpha-numeric value for <strong>key</strong> in the output to your Host computer…..or you can memorize it too.
+Finally, turn off the Debugee VM</p>
+<p>  </p>
+<p>  </p>
+<h2 id="phase-3-the-moment-of-truth">Phase 3: The Moment of Truth</h2>
+<p><strong>Step 1:</strong> Back on the Debugger VM, launch the Windbg you previously installed (in Step 3 above)
+Navigate to <strong>File -&gt; Start debugging -&gt; Attach to kernel</strong>.</p>
+<p>On the Net tab, enter 50000 for Port number and the saved alpha-numeric value from the previous phase for Key and hit Ok</p>
+<p><img src="images/tmot.png" alt="Debugger Config."></p>
+<p> </p>
+<p><strong>Step 2:</strong> Power up the Debugee VM and you should ideally get a connection hit in your WinDbg like below. (If not, try rebooting the Debugee again when the booting phase is done)</p>
+<p><img src="images/connection.png" alt="Successful Connection"></p>
+<p> </p>
+<p><strong>Step 3:</strong> Let it boot completely and then click on Break to start a kd session, and then begin your kernel debugging</p>
+<p><img src="images/symcheck.png" alt="Symbols Work"></p>
+<p> </p>
+<p><em><strong>Miscellaneous:</strong></em> Confirm your configured symbols settings are working and that you have symbols downloaded and synced for your debugging; you can use <code>x *!*</code> for this. In the image above, I have executed <code>dt nt!_KPCR</code> and from the output displaying the members of the PCR struct, I can confirm that mine is work as it should</p>
+<p> 
+ </p>
+<h2 id="concluding-thoughts">Concluding Thoughts…</h2>
+<p>Now that Apple has made the switch to Apple Silicon, I feel stumped because the M Series boasts even more powerful capabilities, yet I can’t transition to it, as my work and projects are characterized and currently based on the Intel/AMD Instruction Set Architecture.<br>
+Also, with Apple support for Intel Macs coming to a final end in a few years, I can’t help but see this solution as a short-lived victory….well, except if any of these two things happen:</p>
+<ol>
+<li>
+<p>A technological leap that sees ARM CPUs virtualizing (not emulating) Intel-based OS</p>
+</li>
+<li>
+<p>Apple invoking a smart business move like maybe celebrating a 10 years anniversary of Independence by releasing a newer but limited units of Intel Macs, which are to be sold at a Premium price (like a <em><strong>Lamborghini Veneno</strong></em> or even like a <em><strong>Richard Mille RM 56-02 Sapphire</strong></em> watch), and to avoid potential sales conflict with their yearly new M-series unveiling, they can release these limited Intel-based units in late winter or early spring.<br>
+Can&rsquo;t believe I just dropped a business idea!</p>
+</li>
+</ol>
+<p>Anyways that’s about it for now. I hope this post has been really helpful. Enjoy it while it lasts.<br>
+Until next time, Cheers!</p>
+
+  
+  <hr>
+<div class="footer">
+    
+	    
+	    
+    
+</div>
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#phase-1-configure-virtualbox-and-install-windows-11-os">Phase 1: Configure VirtualBox and Install Windows 11 OS</a></li>
+    <li><a href="#phase-2-clone-the-vm-and-make-necessary-configurations">Phase 2: Clone the VM and Make Necessary Configurations</a>
+      <ul>
+        <li><a href="#now-on-the-debugee-vm">Now on the Debugee VM…</a></li>
+      </ul>
+    </li>
+    <li><a href="#phase-3-the-moment-of-truth">Phase 3: The Moment of Truth</a></li>
+    <li><a href="#concluding-thoughts">Concluding Thoughts…</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+    </body>
+</html>

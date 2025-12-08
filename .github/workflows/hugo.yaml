@@ -1,0 +1,156 @@
+name: Build and deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      DART_SASS_VERSION: 1.93.2
+      GO_VERSION: 1.25.3
+      NODE_VERSION: 22.20.0
+      TZ: Europe/Oslo
+
+    steps:
+      # ------------------------
+      # CHECKOUT (with submodules!)
+      # ------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      # ------------------------
+      # INSTALL HUGO EXTENDED
+      # ------------------------
+      - name: Setup Hugo (latest extended)
+        uses: peaceiris/actions-hugo@v2
+        with:
+          hugo-version: "latest"
+          extended: true
+
+      # FORCE GitHub to use the Hugo we just installed (NOT the system Hugo)
+      - name: Force correct Hugo in PATH
+        run: echo "${HOME}/bin" >> $GITHUB_PATH
+
+      # Diagnostics to confirm
+      - name: Diagnostics Hugo version
+        run: |
+          echo "Hugo binary: $(which hugo)"
+          hugo version
+
+      # ------------------------
+      # GO
+      # ------------------------
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      # ------------------------
+      # NODE
+      # ------------------------
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      # ------------------------
+      # CONFIGURE PAGES
+      # ------------------------
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      
+      # ------------------------
+      # VERIFY TOOL VERSIONS
+      # ------------------------
+      - name: Verify installations
+        run: |
+          echo "Dart Sass: $(sass --version)"
+          echo "Go: $(go version)"
+          echo "Node: $(node --version)"
+
+      # ------------------------
+      # INSTALL JS DEPENDENCIES
+      # ------------------------
+      - name: Install Node.js dependencies
+        run: |
+          [[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true
+
+      # ------------------------
+      # RESTORE CACHED HUGO CACHE
+      # ------------------------
+      - name: Cache restore
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/hugo_cache
+          key: hugo-${{ github.run_id }}
+          restore-keys: |
+            hugo-
+
+      # ------------------------
+      # BUILD SITE
+      # ------------------------
+      - name: Build the site
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --cacheDir "${{ runner.temp }}/hugo_cache"
+
+      # ------------------------
+      # SAVE CACHE
+      # ------------------------
+      - name: Cache save
+        id: cache-save
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/hugo_cache
+          key: ${{ steps.cache-restore.outputs.cache-primary-key }}
+
+      # ------------------------
+      # UPLOAD ARTIFACT FOR DEPLOYMENT
+      # ------------------------
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  # ------------------------
+  # DEPLOY JOB
+  # ------------------------
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

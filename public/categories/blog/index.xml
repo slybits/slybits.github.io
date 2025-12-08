@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog on My New Hugo Site</title>
+    <link>http://localhost:1313/categories/blog/</link>
+    <description>Recent content in Blog on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/categories/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Windows Kernel Debugging on a MacBook</title>
+      <link>http://localhost:1313/posts/win-kernel-debug-on-mac/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/win-kernel-debug-on-mac/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;MacBook (Intel-based)&lt;/li&gt;&#xA;&lt;li&gt;Virtualbox&lt;/li&gt;&#xA;&lt;li&gt;Windows 11 ISO (Fresh installation)&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;The best things in life, they say, come free. Such it is in this case too, well, except for the MacBook. Other than that though seriously, all you need to debug the Windows Kernel on a Macbook, is free. Let’s get into it.&lt;/p&gt;&#xA;&lt;p&gt;I have always been a lover of machines that are powerful and rugged, yet look compact, sleek and elegant, hence my love for MacBooks. I own a Mackbook Pro 2019 (64GB RAM, multi-core Intel Core i9) which I often use as a lab for personal projects involving Malware Research, Reverse Engineering, Shellcoding, Red Team lab and more. With its capabilities it can run more than 12 VMs concurrently without breaking a sweat.&lt;br&gt;&#xA;So when the need for Windows kernel research came up, it was only natural to want to keep it on this Macbook, as opposed to hoping to a different hardware entirely.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
