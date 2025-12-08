@@ -114,7 +114,7 @@ In my case it is `bcdedit dbgsettings NET HOSTIP:192.168.56.13 PORT:50000`
 
 Then run `bcdedit /debug on`
 
-**Step 6:** Launch Device Manager, navigate to Network Adapters and double click on the VM’s adapter that is connected to the Host-Only network. Under the General tab, look for the value associated with the Location data. The numeric component of this value is what we need.  
+**Step 6:** Launch Device Manager, navigate to Network Adapters and double click on the VM’s adapter that is connected to the Host-Only network. Under the General tab, look for the value associated with the Location info. The numeric component of this value is what we need.  
 In my case it is PCI bus 0, device 8, function 0. As a result the numeric component needed is **0 8 0**
 
 Then execute the following in the CMD shell: `bcdedit /set "{dbgsettings}" busparams <numeric location value>`.
@@ -163,7 +163,7 @@ On the Net tab, enter 50000 for Port number and the saved alpha-numeric value fr
 
 &nbsp;
 
-***Miscellaneous:*** Confirm your configured symbols settings are working and that you have symbols downloaded and synced for your debugging; you can use `x *!*` for this. In the image above, I have executed `dt nt!_KPCR` and from the output displaying the members of the PCR struct, I can confirm that mine is work as it should
+***Miscellaneous:*** Confirm your configured symbols settings are working and that you have symbols downloaded and synced for your debugging; you can use `x *!*` for this. In the image above, I have executed `dt nt!_KPCR` and from the output displaying the members of the PCR struct, I can confirm that mine is working as it should
 
 &nbsp;
 &nbsp;
