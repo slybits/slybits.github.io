@@ -10,7 +10,7 @@ categories: blog
 
 ## Introduction
 
-The best things in life, they say, come free. Such it is in this case too, well, except for the MacBook. Other than that though seriously, all you need to debug the Windows Kernel on a Macbook, is free. Let’s get into it.
+The best things in life, they say, comes free. Such it is in this case too, well, except for the MacBook. Other than that though seriously, all you need to debug the Windows Kernel on a Macbook, is free. Let’s get into it.
 
 I have always been a lover of machines that are powerful and rugged, yet look compact, sleek and elegant, hence my love for MacBooks. I own a Mackbook Pro 2019 (64GB RAM, multi-core Intel Core i9) which I often use as a lab for personal projects involving Malware Research, Reverse Engineering, Shellcoding, Red Team lab and more. With its capabilities it can run more than 12 VMs concurrently without breaking a sweat.  
 So when the need for Windows kernel research came up, it was only natural to want to keep it on this Macbook, as opposed to hoping to a different hardware entirely.
