@@ -169,7 +169,7 @@ On the Net tab, enter 50000 for Port number and the saved alpha-numeric value fr
 &nbsp;
 ## Concluding Thoughts…
 Now that Apple has made the switch to Apple Silicon, I feel stumped because the M Series boasts even more powerful capabilities, yet I can’t transition to it, as my work and projects are characterized and currently based on the Intel/AMD Instruction Set Architecture.  
-Also, with Apple support for Intel Macs coming to a final end in a few years, I can’t help but see this solution as a short-lived victory….well, except if any of these two things happen:
+Also, with Apple's support for Intel Macs coming to a final end in a few years, I can’t help but see this solution as a short-lived victory….well, except if any of these two things happen:
 
 1.	A technological leap that sees ARM CPUs virtualizing (not emulating) Intel-based OS
 

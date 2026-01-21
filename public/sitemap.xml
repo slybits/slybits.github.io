@@ -13,5 +13,7 @@
     <loc>http://localhost:1313/tags/</loc>
   </url><url>
     <loc>http://localhost:1313/posts/win-kernel-debug-on-mac/</loc>
+  </url><url>
+    <loc>http://localhost:1313/posts/x64-keylogger-shellcode/</loc>
   </url>
 </urlset>
