@@ -33,7 +33,7 @@
                         <li class="sub-heading">
                             {{ $menu_item.Pre }}
                         </li>
-                        {{ range (first $menu_item.Limit .Pages) }}
+                        {{ range (first $menu_item.Limit .Pages.ByWeight.Reverse) }}
                             <li class="bullet">
                                 <a href="{{ .Permalink }}">{{ .Title }}</a>
                             </li>
@@ -56,7 +56,7 @@
                             <li class="sub-heading">
                                 {{ $menu_item.Pre }}
                             </li>
-                            {{ range (first $menu_item.Limit .Pages) }}
+                            {{ range (first $menu_item.Limit .Pages.ByWeight.Reverse) }}
                                 <li class="bullet">
                                     <a href="{{ .Permalink }}">{{ .Title }}</a>
                                 </li>

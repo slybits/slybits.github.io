@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Windows Kernel Debugging on a MacBook"
+weight: 1
 categories: blog
 ---
 **Requirements**

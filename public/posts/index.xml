@@ -21,5 +21,12 @@
       <guid>http://localhost:1313/posts/x64-keylogger-shellcode/</guid>
       <description>&lt;p&gt;&lt;img src=&#34;images/klog.png&#34; alt=&#34;Klog&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;&lt;strong&gt;Disclaimer&lt;/strong&gt;&lt;/em&gt;&lt;br&gt;&#xA;Just as expressed in the title, this keylogger is really a rudimentary one, not useful for any proper attack whatsoever. However, being fully aware that there are geniuses in the world, gifted with the extensive insight and crazy ability to whip up a Chimera from literal scraps, I feel I must say this:&lt;br&gt;&#xA;&lt;em&gt;&amp;ldquo;This post is solely for educational purpose, do not use the knowledge gained or repurpose any parts of the code for malicious activities. If you do, you are on your own.&lt;br&gt;&#xA;A word is enough for the wise, but I&amp;rsquo;ll leave you with two: &lt;strong&gt;Act Responsibly!&lt;/strong&gt;&amp;rdquo;&lt;/em&gt;&lt;/p&gt;</description>
     </item>
+    <item>
+      <title>NCHGBIOS2x64.SYS: Walkthrough Analysis of a Vulnerable Windows Driver</title>
+      <link>http://localhost:1313/posts/nchgbiosx64-analysis/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/nchgbiosx64-analysis/</guid>
+      <description>&lt;p&gt;&lt;img src=&#34;images/nchead.png&#34; alt=&#34;Nchead&#34;&gt;&#xA; &lt;/p&gt;&#xA;&lt;h2 id=&#34;preface&#34;&gt;Preface&lt;/h2&gt;&#xA;&lt;p&gt;Decades ago, a time when NOKIA was the giant of the mobile phone industry and UBER wasn’t even a thing yet, I was a proud owner of a Toshiba Satellite R15. (&lt;em&gt;Yup, I’m that old&lt;/em&gt;). With its iconic 180˚ swivel hinge and digital pen, it was a beauty to behold and I was quick to convert it into a tablet in public spaces….you know, for show off.&lt;br&gt;&#xA;Anyways, now that I am into vulnerability research on Windows drivers, I figured I’d go for Toshiba drivers, if anything to reconcile myself to all the exposures I had back then when I was feeling fly.&lt;/p&gt;</description>
+    </item>
   </channel>
 </rss>

